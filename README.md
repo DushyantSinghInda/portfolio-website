@@ -254,6 +254,10 @@ Worth knowing before editing any `<head>`:
   pointing back at `#website`. Breadcrumbs are the piece that renders visibly in Google
   results, so keep the three levels intact. Validate changes at
   <https://search.google.com/test/rich-results>.
+  - **`ProfilePage` must use `mainEntity`, not `about`,** to point at `#person`. Both are
+    valid schema.org, but `mainEntity` is the one Google requires — using `about` makes the
+    Rich Results Test report *Missing field "mainEntity"* as a critical issue. It shipped
+    that way on 2026-08-02 and was caught in Search Console.
 - **The CSP in `_headers` gates analytics.** GA4 routes some users through regional
   endpoints (`region1.google-analytics.com` and friends), so `connect-src` uses
   `https://*.google-analytics.com`. Narrowing it back to the bare hostname silently drops
