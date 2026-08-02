@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat Agent — RAG Customer Support Platform · Dushyant Singh</title>
+  <meta name="description"
+    content="Case study: a Retrieval-Augmented Generation customer support platform with human handoff, built with NestJS, Qdrant, OpenAI, Redis and a Shadow DOM chat widget SDK.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/ai-chat-agent">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Chat Agent — RAG Customer Support Platform">
+  <meta property="og:description"
+    content="A RAG support agent with query expansion, semantic retrieval, WebSocket human handoff and a self-improving knowledge loop.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="Dushyant Singh — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="../index.html#about">About</a>
+        <a class="nav__link" href="../index.html#skills">Skills</a>
+        <a class="nav__link" href="../index.html#experience">Experience</a>
+        <a class="nav__link" href="../index.html#projects">Projects</a>
+        <a class="nav__link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="../index.html#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">RAG</span>
+          <span class="pill">Real-time</span>
+          <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live in production</span>
+        </div>
+
+        <h1>AI Chat Agent</h1>
+        <p class="lede case-hero__lede">
+          A complete AI-powered customer support platform built on Retrieval-Augmented Generation. It
+          answers from a managed knowledge base, escalates to human agents when it can't, and improves
+          its own knowledge base through an unanswered-question workflow.
+        </p>
+
+        <div class="case-hero__cta">
+          <a class="btn btn--primary" href="https://choosesmartnow.com/" target="_blank" rel="noopener">
+            Visit the live site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="../index.html#contact">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>1 → 5</b><span>Query expansion per question</span></div>
+          <div class="metric"><b>Top 25</b><span>Chunks retrieved</span></div>
+          <div class="metric"><b>Top 5</b><span>After dedup, sent to the LLM</span></div>
+          <div class="metric"><b>700 / 100</b><span>Chunk size / overlap (words)</span></div>
+        </div>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>chat widget</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/ai-chat-agent/01-chat-widget.png" alt="Embedded AI chat widget"
+                loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>ai-chat-agent/01-chat-widget.png</small>
+              </div>
+            </div>
+            <figcaption>Shadow DOM chat widget embedded on a client site</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>admin dashboard</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/ai-chat-agent/02-admin-dashboard.png" alt="Admin dashboard"
+                loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>ai-chat-agent/02-admin-dashboard.png</small>
+              </div>
+            </div>
+            <figcaption>Admin portal — conversations and knowledge management</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>unanswered questions</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/ai-chat-agent/03-unanswered-questions.png"
+                alt="Unanswered questions queue" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>ai-chat-agent/03-unanswered-questions.png</small>
+              </div>
+            </div>
+            <figcaption>Unanswered question queue — the self-improvement loop</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>live chat handoff</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/ai-chat-agent/04-live-chat-handoff.png" alt="Live chat human handoff"
+                loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>ai-chat-agent/04-live-chat-handoff.png</small>
+              </div>
+            </div>
+            <figcaption>Live agent dashboard during a human handoff</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>
+            Support teams answer the same twenty questions all day, and the answers already exist —
+            scattered across FAQs, blog posts and legal documents nobody reads. A generic chatbot makes
+            that worse: it either hallucinates or deflects, and customers learn to skip straight to
+            "talk to a human."
+          </p>
+          <p>
+            This platform reduces repetitive support work by answering from a <strong>managed</strong>
+            knowledge base, while making escalation to a live agent a first-class path rather than a
+            failure state.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>
+            I designed and developed the entire platform independently — the React admin panel, the
+            embeddable chat widget SDK, the NestJS backend, and the full RAG pipeline.
+          </p>
+          <ul>
+            <li>RAG pipeline design, prompt engineering and OpenAI integration</li>
+            <li>Qdrant vector database integration and retrieval strategy</li>
+            <li>Redis session management and rate limiting</li>
+            <li>MongoDB schema design and conversation archival</li>
+            <li>WebSocket architecture and human handoff flow</li>
+            <li>React admin panel and Shadow DOM chat widget SDK</li>
+            <li>Authentication and knowledge management workflows</li>
+            <li>Document Service integration for knowledge-base file storage</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Knowledge ingestion</h2>
+          <div class="diagram">
+            <pre>                    ┌──────────────────────────┐
+                    │     Admin Portal         │
+                    │ - FAQs                   │
+                    │ - Blogs                  │
+                    │ - Legal Documents        │
+                    │ - Unanswered Questions   │
+                    │ - Live Chat Dashboard    │
+                    └─────────────┬────────────┘
+                                  │
+                                  ▼
+                      Document Ingestion Pipeline
+                                  │
+              ┌───────────────────┼───────────────────┐
+              ▼                   ▼                   ▼
+        HTML Content          FAQs &amp; Legal      Admin Answers
+              │                   │                   │
+              └──────────────┬────┴───────────────────┘
+                             ▼
+                      Chunking (700 words / 100 overlap)
+                             ▼
+                OpenAI Embeddings (text-embedding-3-large)
+                             ▼
+                     Qdrant Vector Database
+                             ▲
+                             │
+                    Knowledge Synchronization</pre>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The query path</h2>
+          <p>
+            Not every message deserves an LLM call. Intent classification runs first, which is both a
+            quality decision and a cost decision — a greeting never reaches the model.
+          </p>
+          <div class="diagram">
+            <pre>                 Customer Website (Chat Widget SDK)
+                             │
+                             ▼
+                    User Sends Message
+                             │
+                             ▼
+                 Intent Classification
+         (Greeting / Human / Knowledge Query)
+                             │
+          ┌──────────────────┼────────────────────┐
+          ▼                  ▼                    ▼
+ Greeting Response     Human Handoff       RAG Pipeline
+  (No LLM Call)             │                    │
+                            │             Query Expansion
+                            │            (1 → 5 Queries)
+                            │                    │
+                            │             Vector Search
+                            │          (Top 25 Chunks)
+                            │                    │
+                            │           Deduplicate +
+                            │          Select Top 5
+                            │                    │
+                            │             Prompt Builder
+                            │                    │
+                            │                    ▼
+                            │             OpenAI GPT-4o-mini
+                            │                    │
+                            │        ┌───────────┴────────────┐
+                            │        ▼                        ▼
+                            │   Answer Found          No Answer Found
+                            │        │                        │
+                            │        ▼                        ▼
+                            │ Return Response      Store Unanswered
+                            │                            Question
+                            └────────────────────────────────┤
+                                                             ▼
+                                                 Admin Reviews &amp; Answers
+                                                             │
+                                                             ▼
+                                                   Sync Back to Qdrant
+                                                (Continuous Improvement)</pre>
+          </div>
+
+          <h3>Pipeline, step by step</h3>
+          <ol>
+            <li>Knowledge is ingested from HTML content, FAQs and legal documents.</li>
+            <li>Custom chunking — 700 words with 100-word overlap.</li>
+            <li>Embeddings generated with <span class="mono">text-embedding-3-large</span>.</li>
+            <li>Vectors stored in Qdrant.</li>
+            <li>Incoming query classified by intent.</li>
+            <li>Query expanded from one question into five variants to widen recall.</li>
+            <li>Top 25 chunks retrieved, deduplicated, and narrowed to the best 5.</li>
+            <li>Prompt assembled from retrieved context plus recent conversation history.</li>
+            <li>GPT-4o-mini generates the answer — or explicitly declines.</li>
+            <li>Declines are stored for admin review and synced back into the vector database.</li>
+          </ol>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The self-improving loop</h2>
+          <p>
+            The part I'm most pleased with isn't the retrieval — it's what happens when retrieval
+            <em>fails</em>. Instead of an unhelpful shrug that disappears, every unanswered question
+            lands in an admin queue. An admin writes the real answer, and that answer is chunked,
+            embedded and synced straight back into Qdrant.
+          </p>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4m0-4h.01" />
+            </svg>
+            <p>Every gap the agent hits becomes a permanent improvement. The knowledge base grows from real customer
+              language, not from what someone guessed customers would ask.</p>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Real-time infrastructure</h2>
+          <div class="diagram">
+            <pre>User
+ │
+ ▼
+WebSocket Gateway (Socket.IO)
+ │
+ ▼
+Redis (Active Session + Messages)
+ │
+ ├── Live Chat
+ ├── Typing Events
+ ├── Agent Assignment
+ └── Rate Limiting
+ │
+ ▼
+Admin Dashboard
+ │
+ ▼
+Conversation Ends
+ │
+ ▼
+Persist to MongoDB
+ │
+ ▼
+Clear Redis Session</pre>
+          </div>
+          <p>
+            Redis holds active sessions, live messages, session mappings and rate-limit counters.
+            Conversations are archived to MongoDB only once complete — the hot path never touches the
+            document store.
+          </p>
+
+          <h3>Human handoff</h3>
+          <p>
+            The agent detects requests for human assistance, notifies admins in real time, transfers the
+            conversation, and then <strong>bypasses the AI entirely</strong> until the session resolves.
+            Nothing is more frustrating than a bot interrupting a human conversation.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Cost engineering</h2>
+          <p>RAG gets expensive quietly. Several decisions exist purely to keep per-conversation cost predictable:</p>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Decision</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>GPT-4o-mini</td>
+                  <td>Sufficient quality for grounded, retrieval-backed answers at a fraction of the cost</td>
+                </tr>
+                <tr>
+                  <td>Intent classification first</td>
+                  <td>Routes messages away from the LLM whenever possible</td>
+                </tr>
+                <tr>
+                  <td>Greeting bypass</td>
+                  <td>"Hi" never triggers a model call</td>
+                </tr>
+                <tr>
+                  <td>Top-5 context only</td>
+                  <td>Retrieve broadly (25), send narrowly (5) — keeps prompt tokens bounded</td>
+                </tr>
+                <tr>
+                  <td>Redis session storage</td>
+                  <td>Avoids repeated database reads on every message</td>
+                </tr>
+                <tr>
+                  <td>Rate limiting</td>
+                  <td>Caps abuse and runaway spend per session</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Challenges</h2>
+          <ul>
+            <li><strong>Designing a RAG pipeline from scratch</strong> — no framework doing the thinking, which meant
+              every retrieval decision had to be justified.</li>
+            <li><strong>WebSocket event choreography</strong> — session state, typing indicators, agent assignment and
+              handoff all racing each other.</li>
+            <li><strong>Quality vs cost</strong> — finding the point where a cheaper model plus better retrieval beats
+              an expensive model with worse context.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Security &amp; current scale</h2>
+          <p>
+            JWT admin authentication, API keys for widget clients, Redis-backed rate limiting, DTO
+            validation and global exception handling.
+          </p>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4m0 4h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <p><strong>Honest scale:</strong> this runs a real production site, not a hyperscale workload — roughly 50+
+              FAQs, 150+ vectors, 20+ conversations a day. The architecture is built to grow; the traffic hasn't needed
+              it to yet.</p>
+          </div>
+          <p>
+            Planned hardening: RBAC, admin WebSocket authentication, prompt injection protection, API key
+            rotation and audit logging.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I'd build next</h2>
+          <ul>
+            <li>Split the AI layer into a separate microservice with its own scaling profile</li>
+            <li>Better chunking plus a reranking stage before prompt assembly</li>
+            <li>Fallback AI providers, health checks and circuit breakers</li>
+            <li>Full multi-tenant support so one deployment serves many client sites</li>
+          </ul>
+        </div>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="auditiq.html"><small>Previous project</small><span>← AuditIQ</span></a>
+          <a href="ar-plugin.html" style="text-align:right"><small>Next project</small><span>AR Visualization Plugin
+              →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

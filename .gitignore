@@ -1,0 +1,112 @@
+# =============================================================================
+# Portfolio website — dushyantsingh.thefinlytic.com
+#
+# This repo is PUBLIC and deploys straight to Cloudflare Pages. Everything
+# committed here is served to the internet as-is. Before adding a file, ask:
+# "am I happy for a stranger to download this?"
+#
+# Private material (requirements notes, client project docs, resume source,
+# raw brand exports) lives OUTSIDE this repo in the parent knowledge base and
+# is never pushed.
+# =============================================================================
+
+# --- Secrets & credentials ---------------------------------------------------
+# There is no build step, so nothing here is ever injected at deploy time —
+# any secret committed is a secret published. Formspree deploy keys, API keys
+# and analytics service accounts must never land in this repo.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+formspree.json
+.formspree/
+
+# --- Editor & IDE ------------------------------------------------------------
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+*.sublime-project
+
+# --- OS cruft ----------------------------------------------------------------
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Node (only if tooling is ever added; the site itself needs none) --------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm
+.pnpm-store/
+package-lock.json.bak
+
+# --- Local dev servers & caches ----------------------------------------------
+.cache/
+.parcel-cache/
+.temp/
+.tmp/
+tmp/
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- Cloudflare / deploy -----------------------------------------------------
+.wrangler/
+.dev.vars
+dist/
+build/
+.output/
+
+# --- Source artwork (keep the repo light) ------------------------------------
+# Only optimised, web-ready assets belong here. Master files stay in the
+# knowledge base under Portfolio\Assets\Brand\.
+*.psd
+*.ai
+*.sketch
+*.fig
+*.xcf
+*.afdesign
+*.afphoto
+
+# --- Private documents -------------------------------------------------------
+# The published resume PDF (assets/resume/) IS intentionally tracked — it is a
+# public download on the site. These patterns block the LaTeX source and any
+# stray drafts from being committed alongside it.
+*.tex
+*.cls
+*.aux
+*.out
+*.synctex.gz
+*-draft.pdf
+*-private.*
+
+# --- Scratch -----------------------------------------------------------------
+scratch/
+notes.md
+TODO.local.md
+*.bak
+*.orig
+*.rej

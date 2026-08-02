@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamified Blog Automation — AI SEO Content Pipeline · Dushyant Singh</title>
+  <meta name="description"
+    content="Case study: an AI-powered SEO content automation platform orchestrating n8n workflows, OpenAI, DALL·E and WordPress publishing, with live progress over Server-Sent Events.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/blog-automation">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gamified Blog Automation — AI SEO Content Pipeline">
+  <meta property="og:description"
+    content="Asynchronous AI orchestration across NestJS, n8n, OpenAI and WordPress — streamed live to the UI over SSE.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="Dushyant Singh — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="../index.html#about">About</a>
+        <a class="nav__link" href="../index.html#skills">Skills</a>
+        <a class="nav__link" href="../index.html#experience">Experience</a>
+        <a class="nav__link" href="../index.html#projects">Projects</a>
+        <a class="nav__link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="../index.html#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">AI Workflows</span>
+          <span class="pill">Event-Driven</span>
+          <span class="pill">SEO tooling</span>
+        </div>
+
+        <h1>Gamified Blog Automation</h1>
+        <p class="lede case-hero__lede">
+          An AI-powered SEO content automation platform for agencies and bloggers. It automates blog
+          ideation, content generation, SEO optimisation, image generation and WordPress publishing
+          through orchestrated n8n workflows — wrapped in a gamified progression system with
+          Stripe-backed virtual coins.
+        </p>
+
+        <div class="case-hero__cta">
+          <span class="pill">NestJS</span>
+          <span class="pill">React</span>
+          <span class="pill">n8n</span>
+          <span class="pill">OpenAI</span>
+          <span class="pill">DALL·E 3</span>
+          <span class="pill">Stripe</span>
+          <span class="pill">SSE</span>
+          <span class="pill">Document Service</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>3</b><span>Orchestrated n8n workflows</span></div>
+          <div class="metric"><b>25</b><span>SEO topic questions per request</span></div>
+          <div class="metric"><b>5–10 min</b><span>Async generation, streamed live</span></div>
+          <div class="metric"><b>17</b><span>MongoDB collections</span></div>
+        </div>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>blog generation</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/blog-automation/01-blog-generation.png" alt="Blog generation form"
+                loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>blog-automation/01-blog-generation.png</small>
+              </div>
+            </div>
+            <figcaption>Blog generation form and topic selection</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>live progress</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/blog-automation/02-live-progress-sse.png"
+                alt="Live generation progress via SSE" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>blog-automation/02-live-progress-sse.png</small>
+              </div>
+            </div>
+            <figcaption>Live generation progress streamed over SSE</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>admin panel</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/blog-automation/03-admin-panel.png" alt="Admin panel" loading="lazy"
+                hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>blog-automation/03-admin-panel.png</small>
+              </div>
+            </div>
+            <figcaption>Admin panel — prompts, levels and WordPress credentials</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>gamification</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/blog-automation/04-gamification.png" alt="Gamification and wallet"
+                loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>blog-automation/04-gamification.png</small>
+              </div>
+            </div>
+            <figcaption>Levels, wallet and coin-based progression</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What it does</h2>
+          <p>
+            A user picks a level, fills in a brief — keywords, product, URLs, country, notes — and the
+            platform generates 25 SEO blog questions. They choose one, coins are deducted, and a
+            multi-stage AI pipeline researches the business, writes the article, generates SEO metadata
+            and a featured image, converts Markdown to HTML, and publishes to WordPress with Yoast SEO
+            applied. Generated featured images and extracted product images are stored through the
+            Document Service.
+          </p>
+          <p>Completing a blog unlocks the next level, courses, spin-wheel rewards and backlinks.</p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>I owned the architecture, the frontends and most of the backend feature work:</p>
+          <ul>
+            <li>Architecture design across NestJS, n8n and the React apps</li>
+            <li>React admin panel and public website</li>
+            <li>NestJS backend features and AI workflow orchestration</li>
+            <li>SSE integration for long-running job progress</li>
+            <li>WordPress publishing flow</li>
+            <li>MongoDB schema design and gamification modules</li>
+          </ul>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4m0-4h.01" />
+            </svg>
+            <p><strong>Not mine:</strong> the initial backend foundation, the Stripe integration and the authentication
+              backend were built by teammates. I'd rather be precise about that than claim the whole thing.</p>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Generation pipeline</h2>
+          <div class="diagram">
+            <pre>                           User Starts Blog Generation
+                                          │
+                                          ▼
+                            Select Master Level &amp; Level
+                                          ▼
+                           Fill Blog Generation Form
+              (Keywords, Product, URLs, Country, Notes...)
+                                          ▼
+                              Generate Blog Questions
+                                          ▼
+                                     NestJS API
+                                          ▼
+                                 Trigger n8n Flow #1
+                                          ▼
+                              Fetch Latest News / Context
+                                          ▼
+                                     OpenAI GPT
+                                          ▼
+                           Generate 25 SEO Blog Questions
+                                          ▼
+                           Return Questions to Frontend
+
+─────────────────────────────────────────────────────────────────
+
+                              User Selects Question
+                                          ▼
+                                  Coins Deducted
+                                          ▼
+                     Create GeneratedContent (PENDING)
+                                          ▼
+                                Trigger n8n Flow #2
+                                          │
+          ┌───────────────────────────────┼──────────────────────────────┐
+          ▼                               ▼                              ▼
+ Website Analysis                Business Profile               Product Images
+          │                               │                              │
+          └───────────────┬───────────────┴───────────────┬──────────────┘
+                          ▼                               ▼
+                 AI Blog Generation               SEO Metadata
+                          │                               │
+                          ├───────────────┬───────────────┤
+                          ▼               ▼
+                 Featured Image      Markdown → HTML
+                          └───────┬───────┘
+                                  ▼
+                           Callback → NestJS
+                                  ▼
+                          Update MongoDB Status
+                                  ▼
+                      Server-Sent Events (SSE)
+                                  ▼
+                     React UI Shows Live Progress
+
+─────────────────────────────────────────────────────────────────
+
+                        User Reviews Generated Blog
+                                  ▼
+                       Edit Content (Monaco Editor)
+                                  ▼
+                          Publish to WordPress
+                                  ▼
+                            Trigger n8n Flow #3
+                                  │
+          ┌───────────────────────┼────────────────────────┐
+          ▼                       ▼                        ▼
+     Create Category       Upload Featured Image      Create Draft
+          └───────────────┬───────┴────────────────────────┘
+                          ▼
+                    Apply Yoast SEO
+                          ▼
+                     Publish Article
+                          ▼
+                   Unlock Next Level
+                          ▼
+             Courses • Spin Wheel • Backlinks</pre>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Why Server-Sent Events, not WebSockets</h2>
+          <p>
+            Generation takes five to ten minutes. Without feedback, users assume the app is broken and
+            refresh — which is the worst possible thing they can do mid-pipeline.
+          </p>
+          <p>
+            The communication here is strictly one-way: the server has progress to report, the client has
+            nothing to say back. SSE gives that for free over plain HTTP — no upgrade handshake, no
+            connection state to manage, automatic reconnection built into the browser. WebSockets would
+            have been more infrastructure for a capability the feature never needed.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The hard part: distributed state</h2>
+          <p>
+            The real challenge wasn't any single integration — it was keeping consistent state across
+            NestJS, n8n, OpenAI, HTTP callbacks, MongoDB and SSE, while money (coins) changes hands at
+            the start of a job that might fail ten minutes later in a third-party workflow.
+          </p>
+
+          <h3>Failure handling</h3>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Failure</th>
+                  <th>Response</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Generation fails mid-pipeline</td>
+                  <td>Coins refunded, content marked <span class="mono">FAILED</span></td>
+                </tr>
+                <tr>
+                  <td>Duplicate Stripe webhook</td>
+                  <td>Idempotent handler — wallet credited once</td>
+                </tr>
+                <tr>
+                  <td>WordPress publish error</td>
+                  <td>Translated into a friendly, actionable message</td>
+                </tr>
+                <tr>
+                  <td>Any terminal state</td>
+                  <td>Explicit SSE success/failure event so the UI never hangs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Security</h2>
+          <ul>
+            <li>JWT authentication with RBAC and email verification</li>
+            <li>Password hashing and DTO validation across all inputs</li>
+            <li>Stripe webhook signature verification</li>
+            <li><strong>AES encryption for stored WordPress credentials</strong> — the platform holds publish access to
+              customer sites, which raises the stakes on credential storage considerably</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Why the project ended</h2>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4m0 4h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <p>The engineering worked. The business case didn't. The client needed data from websites that did not
+              permit the required scraping approach; a paid third-party data service was the compliant path, and the
+              client declined the additional cost. The project was discontinued.</p>
+          </div>
+          <p>
+            I'm including it anyway, because "the code shipped and the product still didn't survive" is a
+            genuinely useful thing to have lived through. It's also the clearest reminder I've had that
+            data access and licensing constraints belong in the earliest architecture conversation, not
+            the last one.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I took away</h2>
+          <ul>
+            <li>Orchestrating long-running, multi-service AI workflows without losing state</li>
+            <li>Choosing the simplest transport that solves the problem — SSE over WebSockets</li>
+            <li>Designing compensating actions (coin refunds) for pipelines that fail partway</li>
+            <li>Idempotency as a hard requirement wherever webhooks and money meet</li>
+            <li>Validating data-access constraints before building on top of them</li>
+          </ul>
+        </div>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="document-service.html"><small>Previous project</small><span>← Document Service</span></a>
+          <a href="matrimonial-platform.html" style="text-align:right"><small>Next project</small><span>Regional
+              Matrimonial Platform →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

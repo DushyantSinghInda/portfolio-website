@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuditIQ — Multi-Tenant Food Safety Audit SaaS · Dushyant Singh</title>
+  <meta name="description"
+    content="Case study: a multi-tenant food safety compliance platform for the New Zealand hospitality industry, built on NestJS and Next.js with database-per-tenant MongoDB isolation.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/auditiq">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AuditIQ — Multi-Tenant Food Safety Audit SaaS">
+  <meta property="og:description"
+    content="Database-per-tenant isolation, 24 domain modules, 177 REST endpoints and SLA-driven corrective action workflows.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="../index.html" aria-label="Dushyant Singh — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="../index.html#about">About</a>
+        <a class="nav__link" href="../index.html#skills">Skills</a>
+        <a class="nav__link" href="../index.html#experience">Experience</a>
+        <a class="nav__link" href="../index.html#projects">Projects</a>
+        <a class="nav__link" href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="../index.html#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">Multi-Tenant SaaS</span>
+          <span class="pill">Compliance</span>
+          <span class="pill">New Zealand hospitality</span>
+        </div>
+
+        <h1>AuditIQ</h1>
+        <p class="lede case-hero__lede">
+          A multi-tenant SaaS platform for food safety audit management that replaces paper-based
+          compliance records with a connected system — audit templates, scheduled audits, corrective
+          actions, temperature monitoring, cleaning schedules, training and reporting.
+        </p>
+
+        <div class="case-hero__cta">
+          <span class="pill">NestJS 10</span>
+          <span class="pill">Next.js 14</span>
+          <span class="pill">MongoDB 7</span>
+          <span class="pill">Redis + Bull</span>
+          <span class="pill">Stripe</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>24</b><span>Backend domain modules</span></div>
+          <div class="metric"><b>177</b><span>REST endpoints</span></div>
+          <div class="metric"><b>45</b><span>Web admin pages</span></div>
+          <div class="metric"><b>4</b><span>Roles across 3 portals</span></div>
+          <div class="metric"><b>19</b><span>Docker Compose services</span></div>
+        </div>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>auditiq · platform admin</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/auditiq/01-platform-admin-dashboard.png"
+                alt="AuditIQ platform admin dashboard" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>auditiq/01-platform-admin-dashboard.png</small>
+              </div>
+            </div>
+            <figcaption>Platform admin dashboard</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>auditiq · template builder</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/auditiq/02-audit-template-builder.png"
+                alt="AuditIQ audit template builder" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>auditiq/02-audit-template-builder.png</small>
+              </div>
+            </div>
+            <figcaption>Audit template builder with versioning</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>auditiq · corrective actions</span>
+            </div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/auditiq/03-corrective-actions.png"
+                alt="AuditIQ corrective action workflow" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>auditiq/03-corrective-actions.png</small>
+              </div>
+            </div>
+            <figcaption>Corrective action workflow with SLA timers</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>auditiq · temperature monitoring</span>
+            </div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/auditiq/04-temperature-monitoring.png"
+                alt="AuditIQ temperature monitoring" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>auditiq/04-temperature-monitoring.png</small>
+              </div>
+            </div>
+            <figcaption>Temperature monitoring with out-of-range alerts</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>
+            Hospitality operators in New Zealand are legally required to keep food safety records under a
+            registered Food Control Plan — but most still do it on paper. Temperature logs, cleaning
+            sheets and audit checklists live in a binder behind the kitchen door.
+          </p>
+          <p>
+            Records go missing. Out-of-range readings are noted and never followed up. And preparing for
+            a verification visit means reconstructing months of history by hand, hoping nothing important
+            was lost.
+          </p>
+          <p>
+            AuditIQ digitises the whole record chain, automatically raises corrective actions when
+            something fails, escalates them when they go overdue, and keeps every organisation's data in
+            a <strong>physically separate database</strong>.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>
+            I built the backend and the web platform: a NestJS API with database-per-tenant isolation
+            across 24 domain modules, and a Next.js admin portal serving role-scoped experiences for
+            platform admins, organisation admins and site managers. The API also exposes the batch and
+            offline-sync endpoints consumed by mobile clients.
+          </p>
+          <ul>
+            <li>Multi-tenant architecture (database-per-tenant) and connection lifecycle management</li>
+            <li>NestJS backend API — 24 domain modules, 177 endpoints</li>
+            <li>Next.js 14 admin portal with three role-scoped dashboards</li>
+            <li>MongoDB schema design across the platform and tenant databases</li>
+            <li>RBAC, permission boundaries, JWT authentication</li>
+            <li>Stripe billing with plan-based resource limits and dunning</li>
+            <li>Bull queue background jobs, evidence storage via the Document Service</li>
+            <li>Audit scoring engine and corrective action workflow</li>
+            <li>Offline batch sync API and a shared TypeScript contract library</li>
+            <li>Docker Compose infrastructure and observability stack</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Architecture</h2>
+          <div class="diagram diagram--wide">
+            <pre>        ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
+        │  Web Admin      │   │  Web Admin      │   │  Mobile API     │
+        │  Platform Admin │   │  Org Admin /    │   │  Clients        │
+        │                 │   │  Site Manager   │   │  (batch sync)   │
+        └────────┬────────┘   └────────┬────────┘   └────────┬────────┘
+                 │                     │                     │
+                 └─────────────────────┼─────────────────────┘
+                                       ▼
+                          ┌────────────────────────┐
+                          │   NestJS API (v1)      │
+                          └───────────┬────────────┘
+                                      │
+                    Global Request Pipeline (in order)
+                                      │
+        CorrelationId → RateLimit → TenantResolver Middleware
+                                      │
+              JwtAuthGuard → RolesGuard → TenantGuard
+                                      │
+        ValidationPipe → TenantInterceptor → Logging → Transform → Timeout
+                                      │
+                    ┌─────────────────┴─────────────────┐
+                    ▼                                   ▼
+         TenantConnectionManager                24 Domain Modules
+         (LRU cache, max 100,                   audit · template · task
+          30 min TTL)                           corrective-action
+                    │                           temperature · cleaning
+        ┌───────────┴───────────┐               equipment · training
+        ▼                       ▼               document · report · site
+ Platform DB            Tenant DB per org       organisation · user · auth
+ auditiq_platform    auditiq_tenant_&lt;slug&gt;      billing · notification
+ - organisations     - audits                   scheduler · file · support
+ - platform users    - templates                settings · form-builder
+ - subscriptions     - tasks / CARs             food-safety · platform
+ - settings          - temperature readings
+                     - cleaning records
+                     - reports / documents</pre>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Multi-tenancy: isolation at the database level</h2>
+          <p>
+            Tenancy is enforced at the database level rather than by a <span class="mono">tenantId</span>
+            column. That choice costs more in operational complexity, and buys the one property regulated
+            clients actually ask about during procurement.
+          </p>
+          <ul>
+            <li><strong>Platform DB</strong> (<span class="mono">auditiq_platform</span>) holds shared data:
+              organisations, platform users, subscriptions, global settings.</li>
+            <li><strong>Tenant DB</strong> (<span class="mono">auditiq_tenant_&lt;slug&gt;</span>) is created per
+              organisation and holds all operational data — audits, templates, tasks, CARs, temperature readings,
+              cleaning records, documents and reports.</li>
+            <li><strong>Connection management</strong> — <span class="mono">TenantConnectionManager</span> maintains an
+              LRU cache of live Mongoose connections: max 100 connections, 30-minute TTL, idle eviction sweep every 5
+              minutes, LRU eviction at the cap.</li>
+            <li><strong>Two hosting tiers</strong> — Tier 2 (dedicated database on the AuditIQ cluster) and Tier 3
+              (BYOD, where the client supplies their own MongoDB connection string).</li>
+            <li><strong>Context resolution</strong> — tenant identity is resolved from the <span
+                class="mono">X-Tenant-Id</span> header or the JWT <span class="mono">tenantId</span> claim by
+              middleware, verified by a guard, and injected into services by an interceptor.</li>
+          </ul>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4m0-4h.01" />
+            </svg>
+            <p>The result: a query in one organisation <strong>physically cannot reach</strong> another organisation's
+              collections. Not "shouldn't" — cannot.</p>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Layered authorisation</h2>
+          <p>
+            Four roles in a strict hierarchy: <span class="mono">PLATFORM_ADMIN</span> &gt;
+            <span class="mono">ORG_ADMIN</span> &gt; <span class="mono">SITE_MANAGER</span> &gt;
+            <span class="mono">STAFF</span>. Enforcement is deliberately layered so no single failure
+            exposes data.
+          </p>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Layer</th>
+                  <th>Mechanism</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Route grouping</td>
+                  <td>Next.js App Router grouped folders — <span class="mono">(auth)</span>, <span
+                      class="mono">(platform-admin)</span>, <span class="mono">(org-admin)</span>, <span
+                      class="mono">(site-manager)</span> — each with its own layout and navigation</td>
+                </tr>
+                <tr>
+                  <td>Backend</td>
+                  <td><span class="mono">@Roles()</span> decorator plus <span class="mono">RolesGuard</span> on every
+                    controller method, with <span class="mono">@CurrentUser()</span> and <span
+                      class="mono">@CurrentTenant()</span> supplying scope</td>
+                </tr>
+                <tr>
+                  <td>Data scope</td>
+                  <td>Site managers see only their site; staff see only their assigned tasks and audits</td>
+                </tr>
+                <tr>
+                  <td>Tenant boundary</td>
+                  <td>Enforced independently of role by <span class="mono">TenantGuard</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Audit execution &amp; escalation</h2>
+          <div class="diagram">
+            <pre>Audit submitted (single or batched offline sync)
+ │
+ ▼
+POST /audits/:id/submit  ·  POST /audits/sync/batch
+ │
+ ▼
+Audit Scoring Engine
+ │  pass ≥ 80  ·  conditional 60–79  ·  fail &lt; 60
+ │  critical-flag detection
+ ▼
+Auto-create Corrective Action (CAR)
+ │
+ ▼
+CAR Workflow:  Open → InProgress → Resolved → Closed
+                        ▲                │
+                        └──── Reject ────┘
+ │
+ ▼
+SLA Timers by severity
+ Critical 4h · High 24h · Medium 72h · Low 168h
+ │
+ ▼
+Bull Queue Jobs (Redis)
+ ├── overdue-escalation.job     → escalate to next management level
+ ├── recurring-task.job         → regenerate recurring tasks
+ ├── report-generation.job      → scheduled PDF reports
+ └── backup-reminder.job
+ │
+ ▼
+Notification Service  →  Email · Push · In-app
+ │
+ ▼
+Site Manager / Org Admin dashboards</pre>
+          </div>
+
+          <h3>Template lifecycle</h3>
+          <ul>
+            <li>Templates are authored in a section/question builder and saved with automatic versioning. Every version
+              is retained, so audits completed against an older version stay intact.</li>
+            <li>A library of NZ system templates can be imported into a tenant, then customised, published and assigned
+              to specific sites.</li>
+            <li>Audits are created from a published template — scheduled or recurring.</li>
+            <li>On submission the scoring engine computes a result and flags critical failures; failed and critical
+              items automatically raise Corrective Actions.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Offline-first field clients</h2>
+          <p>
+            Commercial kitchens are not known for reliable Wi-Fi. Batch endpoints
+            (<span class="mono">POST /audits/sync/batch</span>,
+            <span class="mono">POST /temperature/readings/sync</span>) accept bulk data captured offline,
+            so field clients can queue work and replay it when connectivity returns.
+          </p>
+          <p>
+            The hard part isn't accepting the payload — it's accepting <strong>out-of-order, delayed
+              writes</strong> without corrupting scoring or raising duplicate corrective actions for the
+            same failure.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Billing &amp; plan limits</h2>
+          <p>Four plans, with limits checked before resource creation rather than after:</p>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Plan</th>
+                  <th>Sites</th>
+                  <th>Users</th>
+                  <th>Storage</th>
+                  <th>Monthly</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Trial</td>
+                  <td>1</td>
+                  <td>5</td>
+                  <td>1 GB</td>
+                  <td>$0 · 14 days</td>
+                </tr>
+                <tr>
+                  <td>Starter</td>
+                  <td>5</td>
+                  <td>20</td>
+                  <td>50 GB</td>
+                  <td>$99</td>
+                </tr>
+                <tr>
+                  <td>Professional</td>
+                  <td>50</td>
+                  <td>100</td>
+                  <td>500 GB</td>
+                  <td>$299</td>
+                </tr>
+                <tr>
+                  <td>Enterprise</td>
+                  <td>1000</td>
+                  <td>1000</td>
+                  <td>10 TB</td>
+                  <td>$999</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Per-plan feature flags gate advanced reporting, custom templates, automation rules, API
+            access, SSO and dedicated support. A dunning service handles failed-payment retry and the
+            downgrade flow.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Challenges worth remembering</h2>
+          <ul>
+            <li><strong>Connection exhaustion.</strong> Database-per-tenant is elegant until MongoDB runs out of
+              connections. Solved with an LRU-cached connection manager with TTL and idle eviction.</li>
+            <li><strong>BYOD tenants.</strong> Supporting organisations whose database lives entirely outside our
+              cluster, without special-casing the whole codebase.</li>
+            <li><strong>Versioning without breakage.</strong> Making audit templates versionable so a template edit
+              never rewrites history on an audit already completed.</li>
+            <li><strong>Idempotent batch sync.</strong> Designing endpoints that tolerate replays and out-of-order
+              writes from unreliable field clients.</li>
+            <li><strong>Three frontends, one codebase.</strong> Keeping platform admin, org admin and site manager
+              experiences coherent without forking the app.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Security</h2>
+          <p>
+            JWT access and refresh tokens with rotation, bcrypt password
+            hashing, role guards on every route, tenant guards enforcing database isolation, Helmet
+            headers, request rate limiting via <span class="mono">@nestjs/throttler</span> plus custom
+            middleware, <span class="mono">class-validator</span> DTO validation on all inputs,
+            correlation-ID request tracing, a global exception filter, and versioned evidence storage
+            through the Document Service.
+          </p>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4m0 4h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <p><strong>Known gaps, tracked not hidden:</strong> field-level PII encryption, audit logging of admin
+              actions, API key rotation, WebSocket authentication and per-tenant secret isolation are planned, not
+              shipped.</p>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I'd build next</h2>
+          <ul>
+            <li>Predictive risk scoring per site from historic audit data</li>
+            <li>Automated Food Control Plan verification pack export</li>
+            <li>Real-time WebSocket dashboards for live temperature alerts</li>
+            <li>Native IoT temperature probe ingestion</li>
+            <li>Kubernetes deployment with per-tenant resource quotas</li>
+            <li>Read replicas, per-tenant query budgets and circuit breakers around third-party dependencies</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I took away</h2>
+          <ul>
+            <li>Database-per-tenant isolation and connection lifecycle management at scale</li>
+            <li>Layered authorisation: middleware → guard → interceptor → data scope</li>
+            <li>Bull queue design for SLA and recurrence logic</li>
+            <li>Designing idempotent batch endpoints for unreliable clients</li>
+            <li>Template versioning without breaking historical records</li>
+            <li>Sharing type contracts across NestJS, Next.js and a shared library</li>
+          </ul>
+        </div>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="../index.html#projects"><small>Back to</small><span>All projects</span></a>
+          <a href="ai-chat-agent.html" style="text-align:right"><small>Next project</small><span>AI Chat Agent
+              →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>
