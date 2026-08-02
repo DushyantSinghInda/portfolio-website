@@ -1,38 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Google ignores <changefreq> and <priority> entirely; <lastmod> is the only
+       hint it acts on, so keep these dates honest and update them when a page
+       changes materially. A lastmod that always says "today" is discounted. -->
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/auditiq</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/ai-chat-agent</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/ar-plugin</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/document-service</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/blog-automation</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/matrimonial-platform</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-08-02</lastmod>
   </url>
 </urlset>

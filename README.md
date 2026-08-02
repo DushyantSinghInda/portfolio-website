@@ -20,7 +20,10 @@ What's in this repo is exactly what gets deployed.
 ├── robots.txt
 ├── sitemap.xml
 ├── site.webmanifest
-├── _headers                    Cloudflare Pages: security headers + caching
+├── wrangler.jsonc              Cloudflare Workers static-assets config
+├── .assetsignore               Repo files that must not be served publicly
+├── _headers                    Security headers + caching
+├── tools/serve.py              Local preview server (mirrors production routing)
 ├── projects/                   One case study per project
 │   ├── auditiq.html
 │   ├── ai-chat-agent.html
@@ -41,7 +44,9 @@ What's in this repo is exactly what gets deployed.
     │   │   ├── apple-touch-icon.png         iOS, 180px opaque
     │   │   ├── android-chrome-192x192.png   Manifest "any"
     │   │   ├── android-chrome-512x512.png   Manifest "any" + "maskable"
-    │   │   └── og-image.png                 1200×630 social preview
+    │   │   └── og-image.jpg                 1200×630 social preview (JPEG: 96 KB
+│   │                                      vs 692 KB as PNG — it is a photographic
+│   │                                      gradient, so PNG was the wrong format)
     │   ├── profile.png         Portrait — PNG fallback
     │   ├── profile.webp        Portrait — served first (29 KB vs 231 KB)
     │   └── screenshots/<project>/
@@ -65,14 +70,23 @@ browsers and crawlers request `/favicon.ico` directly regardless of `<link>` tag
 
 ## Preview locally
 
-Open `index.html` directly in a browser, or serve it (better — matches production paths):
-
 ```powershell
 cd E:\Project_Knowledge_Base\protfolio-website
-python -m http.server 8080
+python tools\serve.py
 ```
 
-Then visit <http://localhost:8080>.
+Then visit <http://localhost:8080>. This reproduces production routing: `/projects/auditiq`
+serves, `/projects/auditiq.html` 308-redirects to it, and a missing page returns `404.html`
+with a real 404 status.
+
+**Don't use `npx wrangler dev`.** `assets.directory` is the repo root and Wrangler writes
+its scratch state to `.wrangler/` *inside that directory*, so its own file watcher sees the
+write, reloads, writes again, and the server reloads forever without ever serving a request.
+`.assetsignore` stops those files being published but does not stop the watcher.
+`wrangler deploy` is unaffected — this is a dev-mode-only problem.
+
+**Don't use `python -m http.server`** either: it only serves `/projects/auditiq.html` and
+404s on the extensionless paths every internal link uses.
 
 ---
 
@@ -124,37 +138,88 @@ Change a value there and it propagates everywhere.
 
 ---
 
-## Deploying to Cloudflare Pages
+## Deploying
+
+Hosted on **Cloudflare Workers static assets**, not Cloudflare Pages. Cloudflare has
+demoted Pages to a legacy path in the dashboard and steers new projects into the Worker
+flow, so that is what this repo is configured for. There is still no build step — the
+deploy just uploads the files.
+
+Deployment is automatic: **push to `main` and Cloudflare rebuilds.**
 
 ```bash
 git add .
-git commit -m "Portfolio site v1"
-git push -u origin main
+git commit -m "…"
+git push
 ```
 
-Then:
+The build runs `npx wrangler deploy`, which reads `wrangler.jsonc`. A healthy build log
+ends with `Success! Uploaded N files` and `Success: Deploy command completed`.
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Select `DushyantSinghInda/protfolio-website`.
-3. Build settings:
-   - Framework preset: **None**
-   - Build command: *(leave empty)*
-   - Build output directory: `/`
-4. Deploy.
-5. **Custom domains** → add `dushyantsingh.thefinlytic.com`. Since DNS is already on Cloudflare,
-   the CNAME is created automatically and SSL is issued within a minute or two.
+### How it was set up (one time)
 
-Every subsequent `git push` to `main` redeploys automatically.
+1. Cloudflare dashboard → **Compute (Workers & Pages)** → **Create application** →
+   **Continue with GitHub** → select `DushyantSinghInda/portfolio-website`.
+2. Project name `portfolio-website` · Build command **empty** · Deploy command
+   `npx wrangler deploy` · **"Builds for non-production branches" unchecked**.
+3. **Settings → Domains & Routes → Add → Custom domain** →
+   `dushyantsingh.thefinlytic.com`. DNS is already on Cloudflare, so the CNAME and
+   certificate are created automatically.
 
-Cloudflare Pages serves `projects/auditiq.html` at `/projects/auditiq` automatically, which is why
-`sitemap.xml` uses extensionless URLs while the internal links keep `.html` (so local preview works).
+### Things in `wrangler.jsonc` that matter
+
+- `html_handling: "auto-trailing-slash"` serves `projects/auditiq.html` at
+  `/projects/auditiq` and 308-redirects the `.html` form. Internal links, `sitemap.xml`
+  and every `rel=canonical` all use the extensionless form, so there is one canonical
+  URL per page and no redirect hop on internal navigation.
+- `not_found_handling: "404-page"` makes `404.html` return a real HTTP 404. Without it a
+  missing page returns 200, which is a soft 404 and stalls Google indexing.
+- `workers_dev: false` suppresses the `*.workers.dev` URL. That URL would otherwise be a
+  fully crawlable duplicate of the site competing with the custom domain in search.
+- **"Builds for non-production branches" must stay unchecked** in the dashboard, for the
+  same reason — it publishes a crawlable copy per branch.
+
+`.assetsignore` keeps `README.md`, `wrangler.jsonc` and Wrangler's own `.wrangler/`
+scratch directory out of the published site. Without the last one, Wrangler uploads its
+`no-op-worker.js` stub as a public asset.
 
 ### Post-deploy checklist
 
+- [ ] `curl -sI https://dushyantsingh.thefinlytic.com/definitely-not-a-page` returns **404**,
+      not 200 — a soft 404 is the one server-side mistake that reliably breaks indexing
+- [ ] `curl -sI …/projects/auditiq` returns 200 and `…/projects/auditiq.html` returns 308
+- [ ] `curl -s …/ | grep rocket-loader` returns nothing (Rocket Loader must stay off —
+      it defers scripts in a way that breaks the `html.js` guard)
 - [ ] Send a test message through the contact form
 - [ ] Confirm GA4 registers a pageview (Realtime report)
-- [ ] Paste the URL into LinkedIn/WhatsApp to check the OG preview renders
-- [ ] Submit `sitemap.xml` to Google Search Console
+- [ ] Paste the URL into LinkedIn Post Inspector / WhatsApp to check the OG preview renders
+- [ ] Submit `sitemap.xml` to Google Search Console, then Request Indexing on all 7 URLs
+
+---
+
+## SEO conventions
+
+Worth knowing before editing any `<head>`:
+
+- **One canonical form per page, everywhere.** `sitemap.xml`, every `rel=canonical`, every
+  `og:url` and every internal link use the extensionless absolute form
+  (`/projects/auditiq`). Never reintroduce a `.html` link — it costs a redirect hop on
+  every navigation and splits the URL signal.
+- **`sitemap.xml` carries `<lastmod>` only.** Google ignores `<changefreq>` and
+  `<priority>` outright. Update `<lastmod>` when a page changes materially and *not*
+  otherwise — a date that always says "today" gets discounted.
+- **Every indexable page carries** `robots` (with `max-image-preview:large`),
+  `description`, `canonical`, the `og:` set including `og:url`, `twitter:card`, and
+  JSON-LD. `404.html` is the exception and is deliberately `noindex`.
+- **Structured data**: the homepage has a `@graph` of `Person` + `WebSite` + `ProfilePage`
+  with `@id` cross-references. Each case study has `BreadcrumbList` + `TechArticle`
+  pointing back at `#website`. Breadcrumbs are the piece that renders visibly in Google
+  results, so keep the three levels intact. Validate changes at
+  <https://search.google.com/test/rich-results>.
+- **The CSP in `_headers` gates analytics.** GA4 routes some users through regional
+  endpoints (`region1.google-analytics.com` and friends), so `connect-src` uses
+  `https://*.google-analytics.com`. Narrowing it back to the bare hostname silently drops
+  pageviews for those visitors.
 
 ---
 

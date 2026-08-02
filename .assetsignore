@@ -11,3 +11,6 @@ README.md
 # Wrangler's own scratch directory. It is created inside the repo during the
 # build, so without this it uploads its no-op-worker stub as a public asset.
 .wrangler
+
+# Local development helpers — not part of the website.
+tools

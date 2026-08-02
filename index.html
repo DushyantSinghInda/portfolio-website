@@ -9,6 +9,7 @@
     content="Backend-focused engineer building scalable SaaS platforms, microservices and RAG-based AI systems with Node.js, NestJS and TypeScript. Based in Jaipur, India — open to remote.">
   <meta name="author" content="Dushyant Singh">
   <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/">
 
   <!-- Social preview -->
@@ -17,14 +18,17 @@
   <meta property="og:title" content="Dushyant Singh — Backend &amp; AI Engineer">
   <meta property="og:description"
     content="Building scalable backend systems and intelligent AI solutions. Node.js · NestJS · Microservices · RAG.">
-  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.png">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dushyant Singh — Backend &amp; AI Engineer">
+  <meta property="og:site_name" content="Dushyant Singh">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dushyant Singh — Backend &amp; AI Engineer">
   <meta name="twitter:description"
     content="Building scalable backend systems and intelligent AI solutions. Node.js · NestJS · Microservices · RAG.">
-  <meta name="twitter:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.png">
+  <meta name="twitter:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
@@ -51,23 +55,82 @@
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Dushyant Singh",
-  "url": "https://dushyantsingh.thefinlytic.com/",
-  "image": "https://dushyantsingh.thefinlytic.com/assets/img/profile.png",
-  "jobTitle": "Backend & AI Engineer",
-  "description": "Backend-focused engineer building scalable SaaS platforms, microservices and RAG-based AI systems.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Jaipur", "addressCountry": "IN" },
-  "worksFor": { "@type": "Organization", "name": "Krishna Padam IT Solutions", "url": "https://kpis.in/" },
-  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Chandigarh University" },
-  "knowsLanguage": ["English", "Hindi"],
-  "knowsAbout": ["Node.js","NestJS","TypeScript","Microservices","System Design","Retrieval-Augmented Generation","MongoDB","Redis","Docker","AWS"],
-  "sameAs": [
-    "https://www.linkedin.com/in/dushyant-singh-full-stack-dev/",
-    "https://github.com/DushyantSinghInda"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://dushyantsingh.thefinlytic.com/#person",
+      "name": "Dushyant Singh",
+      "url": "https://dushyantsingh.thefinlytic.com/",
+      "image": "https://dushyantsingh.thefinlytic.com/assets/img/profile.png",
+      "jobTitle": "Backend & AI Engineer",
+      "description": "Backend-focused engineer building scalable SaaS platforms, microservices and RAG-based AI systems.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "addressCountry": "IN"
+      },
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Krishna Padam IT Solutions",
+        "url": "https://kpis.in/"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Chandigarh University"
+      },
+      "knowsLanguage": [
+        "English",
+        "Hindi"
+      ],
+      "knowsAbout": [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Microservices",
+        "System Design",
+        "Retrieval-Augmented Generation",
+        "MongoDB",
+        "Redis",
+        "Docker",
+        "AWS"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/dushyant-singh-full-stack-dev/",
+        "https://github.com/DushyantSinghInda",
+        "https://leetcode.com/u/singhdushyant2989/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://dushyantsingh.thefinlytic.com/#website",
+      "url": "https://dushyantsingh.thefinlytic.com/",
+      "name": "Dushyant Singh — Backend & AI Engineer",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://dushyantsingh.thefinlytic.com/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://dushyantsingh.thefinlytic.com/#webpage",
+      "url": "https://dushyantsingh.thefinlytic.com/",
+      "name": "Dushyant Singh — Backend & AI Engineer",
+      "isPartOf": {
+        "@id": "https://dushyantsingh.thefinlytic.com/#website"
+      },
+      "about": {
+        "@id": "https://dushyantsingh.thefinlytic.com/#person"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg"
+      },
+      "inLanguage": "en"
+    }
   ]
 }
-</script>
+  </script>
 </head>
 
 <body>
@@ -534,7 +597,7 @@
                 <span class="project-card__index">01</span>
                 <span class="pill">Multi-Tenant SaaS</span>
               </div>
-              <h3><a href="projects/auditiq.html">AuditIQ</a></h3>
+              <h3><a href="/projects/auditiq">AuditIQ</a></h3>
               <p class="project-card__domain">Food safety compliance · New Zealand hospitality</p>
               <p class="project-card__desc">
                 A compliance platform that replaces paper-based food safety records with a connected
@@ -551,7 +614,7 @@
                 <li>Docker</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/auditiq.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/auditiq">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -579,7 +642,7 @@
                 <span class="pill">RAG · AI</span>
                 <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live</span>
               </div>
-              <h3><a href="projects/ai-chat-agent.html">AI Chat Agent</a></h3>
+              <h3><a href="/projects/ai-chat-agent">AI Chat Agent</a></h3>
               <p class="project-card__domain">RAG customer support platform</p>
               <p class="project-card__desc">
                 An AI support agent that answers from a managed knowledge base, escalates to human agents
@@ -597,7 +660,7 @@
                 <li>Document Service</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/ai-chat-agent.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/ai-chat-agent">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -633,7 +696,7 @@
                 <span class="project-card__index">03</span>
                 <span class="pill">AR · E-commerce</span>
               </div>
-              <h3><a href="projects/ar-plugin.html">AR Visualization Plugin</a></h3>
+              <h3><a href="/projects/ar-plugin">AR Visualization Plugin</a></h3>
               <p class="project-card__domain">Multi-tenant "View in AR" for e-commerce</p>
               <p class="project-card__desc">
                 A drop-in JavaScript plugin that lets shoppers preview flat products — rugs, art, posters —
@@ -650,7 +713,7 @@
                 <li>Document Service</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/ar-plugin.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/ar-plugin">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -676,7 +739,7 @@
                 <span class="project-card__index">04</span>
                 <span class="pill">Internal Platform</span>
               </div>
-              <h3><a href="projects/document-service.html">Document Service</a></h3>
+              <h3><a href="/projects/document-service">Document Service</a></h3>
               <p class="project-card__domain">Shared file storage microservice</p>
               <p class="project-card__desc">
                 I got tired of every project reimplementing file uploads, so I built one service to end it.
@@ -692,7 +755,7 @@
                 <li>Amazon S3</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/document-service.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/document-service">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -718,7 +781,7 @@
                 <span class="project-card__index">05</span>
                 <span class="pill">AI Workflows</span>
               </div>
-              <h3><a href="projects/blog-automation.html">Gamified Blog Automation</a></h3>
+              <h3><a href="/projects/blog-automation">Gamified Blog Automation</a></h3>
               <p class="project-card__domain">AI SEO content pipeline for agencies and bloggers</p>
               <p class="project-card__desc">
                 An end-to-end content pipeline: AI generates topic ideas, researches the business, writes
@@ -737,7 +800,7 @@
                 <li>Document Service</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/blog-automation.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/blog-automation">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -763,7 +826,7 @@
                 <span class="project-card__index">06</span>
                 <span class="pill">MVP</span>
               </div>
-              <h3><a href="projects/matrimonial-platform.html">Regional Matrimonial Platform</a></h3>
+              <h3><a href="/projects/matrimonial-platform">Regional Matrimonial Platform</a></h3>
               <p class="project-card__domain">Verified matchmaking · Northeast India</p>
               <p class="project-card__desc">
                 A matchmaking MVP built around human oversight rather than open chat: multi-step profiles,
@@ -777,7 +840,7 @@
                 <li>Document Service</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="projects/matrimonial-platform.html">
+                <a class="btn btn--ghost btn--sm" href="/projects/matrimonial-platform">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
