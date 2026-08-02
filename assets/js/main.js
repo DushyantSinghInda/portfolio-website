@@ -193,6 +193,14 @@
     var form = $('#contact-form');
     if (!form) return;
 
+    // Turn off native validation from JavaScript rather than with a `novalidate`
+    // attribute in the markup. With JS running we show our own per-field
+    // messages; with JS unavailable the browser keeps enforcing `required` and
+    // `type=email` and posts to the form's action. Putting `novalidate` in the
+    // HTML would disable validation in *both* cases — which is the bug this
+    // replaced.
+    form.noValidate = true;
+
     var status = $('.form__status', form);
     var submit = $('button[type="submit"]', form);
 
@@ -202,11 +210,159 @@
       status.className = 'form__status' + (kind ? ' is-' + kind : '');
     };
 
+    /* ---- validation ------------------------------------------------ */
+
+    // Deliberately permissive: one @, a dot in the domain, no spaces. Anything
+    // stricter starts rejecting addresses that are actually valid.
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    var RULES = [
+      {
+        name: 'name',
+        test: function (v) {
+          if (!v) return 'Please enter your name.';
+          if (v.length < 2) return 'That name looks a little short.';
+        }
+      },
+      {
+        name: 'email',
+        test: function (v) {
+          if (!v) return 'Please enter your email address.';
+          if (!EMAIL_RE.test(v)) return 'That doesn’t look like a valid email address.';
+        }
+      },
+      {
+        name: 'message',
+        test: function (v) {
+          if (!v) return 'Please write a short message.';
+          if (v.length < 10) return 'A little more detail would help — at least 10 characters.';
+        }
+      }
+    ];
+
+    // The error <p> is created on demand and then kept (emptied, not removed)
+    // so aria-describedby stays pointing at a stable id.
+    var errorEl = function (input) {
+      var field = input.closest('.field');
+      if (!field) return null;
+      var el = field.querySelector('.field__error');
+      if (!el) {
+        el = document.createElement('p');
+        el.className = 'field__error';
+        el.id = input.id + '-error';
+        field.appendChild(el);
+      }
+      return el;
+    };
+
+    var setError = function (input, message) {
+      var field = input.closest('.field');
+      var el = errorEl(input);
+      if (!field || !el) return !message;
+
+      field.classList.toggle('is-invalid', Boolean(message));
+      el.textContent = message || '';
+
+      if (message) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', el.id);
+      } else {
+        input.removeAttribute('aria-invalid');
+        input.removeAttribute('aria-describedby');
+      }
+      return !message;
+    };
+
+    var value = function (input) { return String(input.value || '').trim(); };
+
+    var checkField = function (rule) {
+      var input = form.elements[rule.name];
+      if (!input) return true;
+      return setError(input, rule.test(value(input)));
+    };
+
+    // Returns the first invalid input, or null when everything passes.
+    var validate = function () {
+      var firstBad = null;
+      RULES.forEach(function (rule) {
+        if (!checkField(rule) && !firstBad) firstBad = form.elements[rule.name];
+      });
+      return firstBad;
+    };
+
+    var clearErrors = function () {
+      RULES.forEach(function (rule) {
+        var input = form.elements[rule.name];
+        if (input) setError(input, null);
+      });
+    };
+
+    RULES.forEach(function (rule) {
+      var input = form.elements[rule.name];
+      if (!input) return;
+
+      // Re-check while typing only once the field has already failed. Validating
+      // someone's first keystroke is hostile.
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') checkField(rule);
+      });
+
+      // On blur, check only if they actually entered something — tabbing through
+      // an empty optional-looking field shouldn't produce a red message.
+      input.addEventListener('blur', function () {
+        if (value(input)) checkField(rule);
+      });
+    });
+
+    /* ---- success dialog --------------------------------------------- */
+
+    var dialog = $('#sent-dialog');
+
+    if (dialog) {
+      var closeBtn = $('.sent__close', dialog);
+      if (closeBtn) closeBtn.addEventListener('click', function () { dialog.close(); });
+
+      // Click outside the card closes it. The dialog element fills the viewport,
+      // so a click landing on it rather than a child means the backdrop was hit.
+      dialog.addEventListener('click', function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+      // Esc and focus restoration are handled natively by <dialog>.
+    }
+
+    // Returns false if it couldn't open, so the caller can fall back to the
+    // inline status line rather than leaving the visitor with no confirmation.
+    var celebrate = function (name) {
+      if (!dialog || typeof dialog.showModal !== 'function' || dialog.open) return false;
+
+      var body = $('[data-sent-body]', dialog);
+      // First name only, length-capped — this is visitor input going into the UI.
+      var first = String(name || '').trim().split(/\s+/)[0].slice(0, 24);
+
+      if (body) {
+        body.textContent = first
+          ? 'Thanks, ' + first + ' — it just landed in my inbox. I usually reply within a day.'
+          : 'It just landed in my inbox. I usually reply within a day.';
+      }
+
+      dialog.showModal();
+      return true;
+    };
+
+    /* ---- submit ----------------------------------------------------- */
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
       // Honeypot: only bots fill this in.
       if (form.elements._gotcha && form.elements._gotcha.value) return;
+
+      var firstBad = validate();
+      if (firstBad) {
+        say('Please correct the highlighted fields.', 'err');
+        firstBad.focus();
+        return;
+      }
 
       var data = new FormData(form);
 
@@ -232,14 +388,35 @@
       })
         .then(function (res) {
           if (res.ok) {
+            // Read the name before reset() wipes the fields.
+            var sender = data.get('name');
             form.reset();
-            say('Thanks — your message is on its way. I\'ll reply soon.', 'ok');
+            clearErrors();
+            // The dialog announces itself, so only fill the aria-live status
+            // line when the dialog couldn't open — otherwise it double-announces.
+            say(celebrate(sender) ? '' : 'Thanks — your message is on its way. I\'ll reply soon.', 'ok');
           } else {
             return res.json().then(function (json) {
-              var msg = json && json.errors
-                ? json.errors.map(function (x) { return x.message; }).join(', ')
-                : 'Something went wrong. Please email me directly.';
-              say(msg, 'err');
+              var errors = (json && json.errors) || [];
+
+              // Formspree reports which field it rejected, so surface it on that
+              // field instead of only in the status line at the bottom.
+              var attached = 0;
+              errors.forEach(function (err) {
+                var input = err.field && form.elements[err.field];
+                if (input && input.closest('.field')) {
+                  setError(input, err.message);
+                  attached++;
+                }
+              });
+
+              if (attached) {
+                say('Please correct the highlighted fields.', 'err');
+              } else {
+                say(errors.length
+                  ? errors.map(function (x) { return x.message; }).join(', ')
+                  : 'Something went wrong. Please email me directly.', 'err');
+              }
             });
           }
         })

@@ -115,16 +115,54 @@ case study page.
 
 ## Configuration
 
-### Contact form (`assets/js/main.js`, `CONFIG.formEndpoint`)
+### Contact form
 
-Wired to Formspree and tested working. The endpoint hashid is public by design — it only accepts
-submissions, it can't read them.
+Wired to Formspree. The endpoint hashid is public by design — it only accepts submissions, it
+can't read them.
+
+**The endpoint appears in two places and they must stay in sync:**
+
+| Location | Used when |
+|---|---|
+| `CONFIG.formEndpoint` in `assets/js/main.js` | normal AJAX submit |
+| `action="…"` on the `<form>` in `index.html` | JavaScript unavailable |
 
 **Never commit the Formspree deploy key or project ID.** Those belong to the CLI deploy flow and
 are credentials; `.gitignore` blocks `formspree.json` and `.env*` for this reason.
 
-If the endpoint is ever blanked out, the form degrades gracefully to a pre-filled email draft
+If `CONFIG.formEndpoint` is ever blanked out, the AJAX path degrades to a pre-filled email draft
 rather than silently failing.
+
+#### Validation
+
+`initForm()` validates name, email and message before posting, shows a message under the offending
+field, sets `aria-invalid` / `aria-describedby`, and focuses the first bad field. Fields re-check
+on input once they've already failed, and on blur once they contain something — never on a first
+keystroke.
+
+**`novalidate` is set from JavaScript (`form.noValidate = true`), never in the markup.** This is
+load-bearing: the attribute in the HTML disables the browser's own `required` and `type=email`
+enforcement unconditionally, so with JS blocked or broken the form would accept anything. Setting
+it from JS means the native path stays intact as the fallback. This was a live bug — the form
+shipped with `novalidate` in the markup and no JS validation at all, so `required` did nothing.
+
+#### Success dialog
+
+On a successful send, `celebrate()` opens `#sent-dialog` — a native `<dialog>`, chosen because
+`showModal()` provides focus trapping, Esc-to-close, background inerting and `::backdrop` with no
+JavaScript of our own. It greets the visitor by first name (input-derived, so it is inserted with
+`textContent` and capped at 24 characters).
+
+To preview it without actually sending mail, open the console on the homepage and run:
+
+```js
+document.getElementById('sent-dialog').showModal()
+```
+
+Every animation is scoped to `.sent[open]` so it replays on each open rather than running once at
+page load, and the whole sequence is disabled under `prefers-reduced-motion`. If `showModal` is
+unavailable the form falls back to the inline `aria-live` status line, which is otherwise left
+empty on success so the dialog doesn't get announced twice.
 
 ### Analytics
 

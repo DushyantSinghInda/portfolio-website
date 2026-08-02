@@ -27,6 +27,13 @@
   --accent-glow:   rgba(59, 130, 246, 0.28);
   --success-soft:  rgba(34, 197, 94, 0.12);
 
+  /* Feedback text sits on dark surfaces, so it is a lighter tint than the
+     solid --success / --danger used for borders and icons. */
+  --success-text:  #86EFAC;
+  --danger:        #FCA5A5;
+  --danger-strong: #F87171;
+  --danger-glow:   rgba(248, 113, 113, 0.16);
+
   /* Type */
   --font: 'Sora', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1044,12 +1051,174 @@ figcaption {
 
 .field textarea { resize: vertical; min-height: 128px; }
 
+/* Per-field validation. The <p> is created by initForm() only when a field
+   actually fails, and emptied — not removed — once it is corrected. */
+.field__error {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--danger);
+}
+
+.field__error:empty { display: none; }
+
+.field.is-invalid input,
+.field.is-invalid textarea { border-color: var(--danger-strong); }
+
+.field.is-invalid input:focus,
+.field.is-invalid textarea:focus {
+  border-color: var(--danger-strong);
+  box-shadow: 0 0 0 3px var(--danger-glow);
+}
+
+/* --------------------------------------------------------------------------
+   Success dialog
+   Shown after Formspree accepts a message. The check draws itself, six sparks
+   scatter once, and that's the whole effect — the brief is "subtle premium",
+   not confetti. Everything below is disabled under prefers-reduced-motion.
+   -------------------------------------------------------------------------- */
+.sent {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 2.25rem 2rem 1.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.sent::backdrop {
+  background: rgba(11, 18, 32, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.sent[open] { animation: sent-in 0.45s var(--ease) both; }
+.sent[open]::backdrop { animation: sent-fade 0.32s var(--ease) both; }
+
+@keyframes sent-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes sent-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.sent__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+/* Soft halo behind the mark. Every animation below is scoped to .sent[open] so
+   that it replays on each open — an unscoped animation would run once and leave
+   a static, already-finished check on the second visit. */
+.sent__art::before {
+  content: '';
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--success-soft), transparent 68%);
+  opacity: 0;
+}
+
+.sent[open] .sent__art::before { animation: sent-halo 1.4s var(--ease) 0.15s both; }
+
+@keyframes sent-halo {
+  from { opacity: 0; transform: scale(0.6); }
+  60%  { opacity: 1; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.sent__mark { width: 84px; height: 84px; overflow: visible; }
+
+.sent__ring,
+.sent__check {
+  fill: none;
+  stroke: var(--success);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sent__ring {
+  stroke-width: 2;
+  opacity: 0.5;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.sent__check {
+  stroke-width: 3.6;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+}
+
+.sent[open] .sent__ring  { animation: sent-draw 0.62s var(--ease) 0.12s forwards; }
+.sent[open] .sent__check { animation: sent-draw 0.42s var(--ease) 0.52s forwards; }
+
+@keyframes sent-draw { to { stroke-dashoffset: 0; } }
+
+/* Six sparks, thrown outward once as the check completes. */
+.sent__spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  opacity: 0;
+}
+
+.sent[open] .sent__spark { animation: sent-spark 0.95s var(--ease) 0.6s forwards; }
+
+.sent__spark:nth-of-type(1) { --tx: -52px; --ty: -30px; }
+.sent__spark:nth-of-type(2) { --tx:  52px; --ty: -30px; background: var(--accent-2); }
+.sent__spark:nth-of-type(3) { --tx: -58px; --ty:  14px; }
+.sent__spark:nth-of-type(4) { --tx:  58px; --ty:  14px; background: var(--accent); }
+.sent__spark:nth-of-type(5) { --tx: -22px; --ty: -50px; background: var(--accent); }
+.sent__spark:nth-of-type(6) { --tx:  24px; --ty: -48px; }
+
+@keyframes sent-spark {
+  0%   { opacity: 0; transform: none; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.35); }
+}
+
+.sent__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.sent__body {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.sent__close { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sent[open],
+  .sent[open]::backdrop,
+  .sent[open] .sent__art::before { animation: none; }
+  .sent[open] .sent__art::before { opacity: 1; }
+  .sent[open] .sent__ring,
+  .sent[open] .sent__check { animation: none; stroke-dashoffset: 0; }
+  .sent__spark { display: none; }
+}
+
 /* Honeypot — hidden from humans, tempting to bots. */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .form__status { font-size: 0.86rem; min-height: 1.3em; }
-.form__status.is-ok { color: #86EFAC; }
-.form__status.is-err { color: #FCA5A5; }
+.form__status.is-ok { color: var(--success-text); }
+.form__status.is-err { color: var(--danger); }
 
 @media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
 

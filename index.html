@@ -1095,7 +1095,13 @@
             </div>
           </div>
 
-          <form class="form reveal" id="contact-form" data-delay="1" novalidate>
+          <!-- action/method are the no-JavaScript path: without them this form
+               would silently do nothing. initForm() intercepts submit and posts
+               over fetch instead, and sets noValidate from JS so our own field
+               messages replace the browser's. Endpoint is duplicated in
+               CONFIG.formEndpoint in assets/js/main.js — keep the two in sync. -->
+          <form class="form reveal" id="contact-form" data-delay="1"
+            action="https://formspree.io/f/mvzejvpb" method="POST">
             <div class="form__row">
               <div class="field">
                 <label for="name">Name</label>
@@ -1168,6 +1174,30 @@
       <path d="m5 12 7-7 7 7" />
     </svg>
   </button>
+
+  <!-- Success dialog, opened by initForm() once Formspree accepts a message.
+       Native <dialog> is used deliberately: it gives focus trapping, Esc-to-close,
+       inert background and ::backdrop for free. If showModal() is unavailable the
+       form falls back to the inline status line — see initForm(). -->
+  <dialog class="sent" id="sent-dialog" aria-labelledby="sent-title">
+    <div class="sent__art" aria-hidden="true">
+      <svg class="sent__mark" viewBox="0 0 52 52">
+        <circle class="sent__ring" cx="26" cy="26" r="23" />
+        <path class="sent__check" d="M15 27.5 22.5 35 37.5 19" />
+      </svg>
+      <span class="sent__spark"></span>
+      <span class="sent__spark"></span>
+      <span class="sent__spark"></span>
+      <span class="sent__spark"></span>
+      <span class="sent__spark"></span>
+      <span class="sent__spark"></span>
+    </div>
+    <h2 class="sent__title" id="sent-title">Message sent</h2>
+    <p class="sent__body" data-sent-body>
+      It just landed in my inbox. I usually reply within a day.
+    </p>
+    <button class="btn btn--primary sent__close" type="button" autofocus>Great, thanks</button>
+  </dialog>
 
   <script src="assets/js/main.js" defer></script>
 </body>
