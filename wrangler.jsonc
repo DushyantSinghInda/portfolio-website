@@ -1,0 +1,31 @@
+{
+  // Cloudflare Workers static-assets config.
+  //
+  // This site has NO build step and NO Worker script — it is a pure static
+  // asset upload. Wrangler serves the repo root directly.
+  //
+  // Docs: https://developers.cloudflare.com/workers/static-assets/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-website",
+
+  // Irrelevant for an assets-only Worker (no runtime code), but wrangler
+  // requires it. Do not set a future date — wrangler rejects those.
+  "compatibility_date": "2026-01-01",
+
+  "assets": {
+    // Serve the repo root. `.assetsignore` controls what is excluded.
+    "directory": "./",
+
+    // "auto-trailing-slash" redirects /projects/auditiq.html -> /projects/auditiq,
+    // which is what sitemap.xml and every rel=canonical already point at.
+    "html_handling": "auto-trailing-slash",
+
+    // Serve 404.html with a real HTTP 404 status. Critical for SEO:
+    // a soft 404 (200 status on a missing page) breaks Google indexing.
+    "not_found_handling": "404-page"
+  },
+
+  // Keep the workers.dev URL off the internet so it can't be crawled as a
+  // duplicate of dushyantsingh.thefinlytic.com. The custom domain still works.
+  "workers_dev": false
+}

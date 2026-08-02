@@ -1,0 +1,9 @@
+# Files that live in the repo but must not be served as part of the website.
+# Same syntax as .gitignore. `_headers` and `_redirects` are excluded
+# automatically by Wrangler — they are config, not content.
+
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
