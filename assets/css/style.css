@@ -585,8 +585,12 @@ p:last-child { margin-bottom: 0; }
 }
 
 @media (max-width: 860px) {
-  .hero__inner { grid-template-columns: 1fr; }
-  .hero__portrait { order: -1; }
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  /* justify-self keeps the portrait box hugging the image. Without it the box
+     stretches to the full column and the ::before glow and ::after orbit ring —
+     both sized from the box, not the image — become a viewport-wide ellipse
+     that .hero's overflow:hidden then clips off at the right edge. */
+  .hero__portrait { order: -1; justify-self: start; }
   .hero__portrait img { width: clamp(140px, 38vw, 190px); }
 }
 
@@ -631,7 +635,7 @@ p:last-child { margin-bottom: 0; }
 .fact__v { font-size: 0.92rem; color: var(--text); font-weight: 400; }
 .fact__v small { display: block; color: var(--muted); font-size: 0.84rem; font-weight: 300; margin-top: 0.1rem; }
 
-@media (max-width: 860px) { .about__grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .about__grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* --------------------------------------------------------------------------
    10. Journey / timeline
@@ -689,7 +693,7 @@ p:last-child { margin-bottom: 0; }
 
 .tl-item__what em { font-style: normal; margin-right: 0.5rem; }
 
-@media (max-width: 860px) { .journey__grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .journey__grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* --------------------------------------------------------------------------
    11. Skills
@@ -778,7 +782,7 @@ p:last-child { margin-bottom: 0; }
 .xp__list strong { color: var(--text); font-weight: 500; }
 
 @media (max-width: 760px) {
-  .xp { grid-template-columns: 1fr; }
+  .xp { grid-template-columns: minmax(0, 1fr); }
   .xp__meta { position: static; }
 }
 
@@ -857,7 +861,7 @@ p:last-child { margin-bottom: 0; }
 .project-card__visual { position: relative; }
 
 @media (max-width: 900px) {
-  .project-card { grid-template-columns: 1fr; }
+  .project-card { grid-template-columns: minmax(0, 1fr); }
   .project-card__visual { order: -1; }
 }
 
@@ -865,6 +869,13 @@ p:last-child { margin-bottom: 0; }
 .mini-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 1px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--border); overflow: hidden; }
 .mini-metric { padding: 0.85rem 0.9rem; background: var(--surface-2); text-align: center; }
 .mini-metric b { display: block; font-size: 1.12rem; font-weight: 600; letter-spacing: -0.03em; }
+
+/* Two-column card range: the visual column is at its narrowest here, and the
+   longest value ("700/100") overflows a 96px cell — which .mini-metrics'
+   overflow:hidden then clips. Scales back to 1.12rem by ~1245px. */
+@media (min-width: 901px) {
+  .mini-metric b { font-size: clamp(0.95rem, 1.35vw, 1.12rem); }
+}
 .mini-metric span { display: block; margin-top: 0.15rem; font-size: 0.68rem; color: var(--muted); font-weight: 300; line-height: 1.35; }
 
 /* --------------------------------------------------------------------------
@@ -905,6 +916,9 @@ p:last-child { margin-bottom: 0; }
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  /* Flex items default to min-width:auto, which refuses to shrink below the
+     filename's min-content — the ellipsis above never engages without this. */
+  min-width: 0;
 }
 
 .shot__frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
@@ -942,12 +956,14 @@ figcaption {
   font-weight: 300;
 }
 
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+/* min(300px, 100%) so the track collapses to the container on phones narrower
+   than 340px, where a hard 300px floor pushes the grid past the gutter. */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.1rem; }
 
 /* --------------------------------------------------------------------------
    15. Looking for / learning
    -------------------------------------------------------------------------- */
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.15rem; }
 
 .interest-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; list-style: none; margin: 1.35rem 0 0; padding: 0; }
 
@@ -976,7 +992,9 @@ figcaption {
 .copy-chip {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.7rem;
+  row-gap: 0.4rem;
   width: 100%;
   max-width: 400px;
   padding: 0.8rem 1.05rem;
@@ -997,7 +1015,14 @@ figcaption {
   background: rgba(59, 130, 246, 0.08);
 }
 
-.copy-chip__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* flex-basis 240px is the load-bearing number. The address is a fixed 30-char
+   monospace string ~248px wide; below that the label ellipsises and hides the
+   one thing the chip exists to show. At the chip's full 400px the whole row
+   still fits (240 + hint + icon + gaps = 389), so the desktop chip stays on one
+   line; once the chip is narrower the hint wraps below instead and the label
+   keeps the full width. No breakpoint needed — it adapts to the chip, which is
+   what actually varies. */
+.copy-chip__label { flex: 1 1 240px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .copy-chip__hint {
   flex: none;
@@ -1010,6 +1035,14 @@ figcaption {
 
 .copy-chip.is-copied { border-color: rgba(34, 197, 94, 0.5); background: var(--success-soft); color: #86EFAC; }
 .copy-chip.is-copied .copy-chip__hint { color: #86EFAC; }
+
+/* Narrowest phones: buy back the ~8px the address needs to clear its ellipsis,
+   and drop the label's basis so the icon isn't orphaned on a row of its own. */
+@media (max-width: 400px) {
+  .copy-chip { padding-inline: 0.8rem; }
+  .copy-chip__label { flex-basis: 200px; }
+}
+
 
 .contact__socials { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.15rem; }
 
@@ -1235,7 +1268,7 @@ figcaption {
 .form__status.is-ok { color: var(--success-text); }
 .form__status.is-err { color: var(--danger); }
 
-@media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .contact__grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* --------------------------------------------------------------------------
    17. Footer
