@@ -160,6 +160,8 @@
           <span class="pill">Multi-Tenant SaaS</span>
           <span class="pill">Compliance</span>
           <span class="pill">New Zealand hospitality</span>
+          <span class="pill pill--wip"><span class="status-dot status-dot--wip" aria-hidden="true"></span>In active
+            development</span>
         </div>
 
         <h1>AuditIQ</h1>
@@ -384,6 +386,12 @@
             <p>The result: a query in one organisation <strong>physically cannot reach</strong> another organisation's
               collections. Not "shouldn't" — cannot.</p>
           </div>
+          <p>
+            Worth stating plainly: the platform is still pre-launch, so this is a decision I defend on design
+            reasoning and the isolation guarantees it produces — not on production evidence. The connection-cache
+            limits and eviction policy are sized from expected tenant counts and MongoDB connection costs, and I'd
+            expect real traffic to move those numbers.
+          </p>
         </div>
 
         <div class="case-block reveal">
