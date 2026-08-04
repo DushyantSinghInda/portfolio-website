@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant Ordering Platform — Multi-Channel White-Label Frontend · Dushyant Singh</title>
+  <meta name="description"
+    content="Case study: a white-label restaurant ordering frontend serving delivery, takeaway, dine-in, QR and reservations from one React 19 codebase — live across 4+ brands, built solo in two weeks.">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/restaurant-ordering">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dushyantsingh.thefinlytic.com/projects/restaurant-ordering">
+  <meta property="og:title" content="Restaurant Ordering Platform — Multi-Channel White-Label Frontend">
+  <meta property="og:description"
+    content="Five ordering channels, one React 19 codebase, 4+ live restaurant brands. Runtime multi-tenancy, guest checkout, QR table ordering and a server-synced cart.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dushyant Singh — Backend &amp; AI Engineer">
+  <meta property="og:site_name" content="Dushyant Singh">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dushyantsingh.thefinlytic.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dushyantsingh.thefinlytic.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Restaurant Ordering Platform"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Restaurant Ordering Platform — Multi-Channel White-Label Frontend",
+      "name": "Restaurant Ordering Platform",
+      "description": "Case study: a white-label restaurant ordering frontend serving delivery, takeaway, dine-in, QR and reservations from one React 19 codebase — live across 4+ brands, built solo in two weeks.",
+      "url": "https://dushyantsingh.thefinlytic.com/projects/restaurant-ordering",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://dushyantsingh.thefinlytic.com/projects/restaurant-ordering"
+      },
+      "image": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg",
+      "datePublished": "2026-08-03T00:00:00+05:30",
+      "dateModified": "2026-08-03T00:00:00+05:30",
+      "inLanguage": "en",
+      "keywords": [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "TanStack Query",
+        "Redux Toolkit",
+        "Frontend Architecture",
+        "Multi-Tenant",
+        "White-Label"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Dushyant Singh",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Dushyant Singh",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://dushyantsingh.thefinlytic.com/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="Dushyant Singh — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="/#about">About</a>
+        <a class="nav__link" href="/#skills">Skills</a>
+        <a class="nav__link" href="/#experience">Experience</a>
+        <a class="nav__link" href="/#projects">Projects</a>
+        <a class="nav__link" href="/#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="/#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">Frontend Architecture</span>
+          <span class="pill">White-Label</span>
+          <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live in production</span>
+        </div>
+
+        <h1>Restaurant Ordering Platform</h1>
+        <p class="lede case-hero__lede">
+          One frontend serving every ordering channel a restaurant brand runs — delivery, takeaway,
+          dine-in, QR table ordering and reservations — from a single codebase that re-skins itself
+          per brand at runtime. Built solo in two weeks; live across 4+ brands.
+        </p>
+
+        <div class="case-hero__cta">
+          <a class="btn btn--primary" href="https://customer.poswavehq.com/" target="_blank" rel="noopener">
+            Visit the live site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="/#contact">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>5</b><span>Ordering channels, one codebase</span></div>
+          <div class="metric"><b>4+</b><span>Restaurant brands live</span></div>
+          <div class="metric"><b>16</b><span>API service domains</span></div>
+          <div class="metric"><b>2 wks</b><span>Greenfield to production</span></div>
+        </div>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>QR table ordering</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/restaurant-ordering/01-qr-ordering.png"
+                alt="QR table ordering landing screen" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>restaurant-ordering/01-qr-ordering.png</small>
+              </div>
+            </div>
+            <figcaption>QR landing — a guest orders with no app and no account</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>menu &amp; customisation</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/restaurant-ordering/02-menu-customisation.png"
+                alt="Menu browsing and item customisation" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>restaurant-ordering/02-menu-customisation.png</small>
+              </div>
+            </div>
+            <figcaption>Menu with dietary filters, and option groups with min/max constraints</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>cart &amp; checkout</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/restaurant-ordering/03-cart-checkout.png"
+                alt="Cart and checkout with server-calculated bill" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>restaurant-ordering/03-cart-checkout.png</small>
+              </div>
+            </div>
+            <figcaption>Cart — responsive from floating bar to drawer to permanent sidebar</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>order tracking</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/restaurant-ordering/04-order-tracking.png"
+                alt="Live and historical order tracking" loading="lazy" hidden>
+              <div class="shot__ph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L3 21" />
+                </svg>
+                <b>Screenshot coming soon</b>
+                <small>restaurant-ordering/04-order-tracking.png</small>
+              </div>
+            </div>
+            <figcaption>Order tracking, filterable by channel, for guests and account holders alike</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>
+            Restaurant groups selling online usually end up with a fragmented digital estate: one vendor
+            for delivery, another for takeaway pickup, a third for QR table ordering, and reservations
+            handled over the phone. Each channel means a separate codebase, a separate cart, a separate
+            login and a separate menu to keep in sync — and for the guest, four different experiences
+            under one brand name.
+          </p>
+          <p>
+            The brief was a <strong>single web frontend serving every channel a restaurant brand runs</strong>,
+            deployable per brand without forking the code. Brand identity, currency, available services,
+            payment methods and even <em>whether login is required at all</em> resolve at runtime from the
+            API rather than being baked into the build.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>
+            <strong>Sole frontend engineer</strong> — architecture and full implementation, greenfield to
+            live production in two weeks. I owned every decision on this list:
+          </p>
+          <ul>
+            <li>Application architecture — layering, the service-module pattern, the state split</li>
+            <li>All five ordering journeys, end to end</li>
+            <li>Runtime multi-tenancy: brand resolution, theming, per-channel API behaviour</li>
+            <li>Cart modelling, line identity and server synchronisation</li>
+            <li>Checkout and payment-gateway integration, including the failure paths</li>
+            <li>Design-system setup on shadcn/ui, and the responsive system from phone to desktop</li>
+            <li>Technology selection — React 19, Vite, TanStack Query, Redux Toolkit, React Router</li>
+          </ul>
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4m0-4h.01" />
+            </svg>
+            <p><strong>Scope, stated plainly:</strong> this was a frontend engagement. The API was designed and built
+              by another team, and the per-tenant deployment pipeline is existing company infrastructure I did not
+              build. My work begins at the network boundary and ends at the pixel.</p>
+          </div>
+          <p>
+            Delivery was solo, in two weeks, <strong>pairing with Claude Code</strong>. Worth stating
+            openly: the architecture below, the problem-solving further down and the technology choices
+            are mine and I defend them as mine — what the tooling compressed was implementation time,
+            not judgement.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Five journeys, one cart</h2>
+          <p>
+            Each channel has a genuinely different entry point, and the differences are where the design
+            work is. What they share is one cart model, one auth system and one menu pipeline.
+          </p>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Channel</th>
+                  <th>How the guest arrives, and what that demands</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Home Delivery</strong></td>
+                  <td>Address-first. Logged-in guests pick a saved address; guests build one on the spot with no
+                    account. Coordinates drive a nearest-restaurant lookup, and the address travels to checkout
+                    as either a saved UUID or an inline object.</td>
+                </tr>
+                <tr>
+                  <td><strong>Take Away</strong></td>
+                  <td>Location-first. The app inspects the browser's geolocation <em>permission state</em> before
+                    prompting, so a guest who already granted access never sees a dialog. Denied and unsupported
+                    each get an explanatory screen rather than an empty list.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dine-In</strong></td>
+                  <td>Scan the table QR in-app. If a running order already exists at that table, the guest can add
+                    to it — the existing order ID is carried through cart creation so the kitchen sees one
+                    continuous tab rather than two orders.</td>
+                </tr>
+                <tr>
+                  <td><strong>QR Ordering</strong></td>
+                  <td>The deepest cut: a printed QR lands the guest on a page with no prior state at all. The app
+                    resolves the table, rejects a QR belonging to another brand with a clear message, switches the
+                    point-of-sale so the backend serves the right menu and pricing, and shows orders already placed
+                    from that table.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reservation</strong></td>
+                  <td>Live / Upcoming / History over the reservation API, with a booking dialog that can be
+                    auto-opened via router state from anywhere else in the app.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Architecture</h2>
+          <div class="diagram">
+            <pre>src/
+├── api/          axios client, interceptors, response envelope
+├── services/     16 domains — each with types.ts / api.ts / hooks.ts
+├── store/        Redux Toolkit — cart only, persisted to localStorage
+├── contexts/     auth, QR ordering session, page-header config
+├── hooks/        reusable behaviour (scroll-spy, lazy sections, cart actions)
+├── components/   ui/ (shadcn primitives) + feature components by domain
+├── pages/        route-level screens
+└── config/       typed env access, shared QueryClient</pre>
+          </div>
+
+          <h3>The service triad</h3>
+          <p>
+            Every API domain is a folder of exactly three files — <span class="mono">types.ts</span>,
+            <span class="mono">api.ts</span>, <span class="mono">hooks.ts</span> — the last exporting both
+            the React Query hooks and a query-key factory. Sixteen domains follow it without exception.
+          </p>
+          <p>
+            The payoff is that cache invalidation stops being guesswork. Logout doesn't reload the page or
+            hand-roll a purge; it removes queries by key factory across eight domains and resets the cart:
+          </p>
+          <div class="diagram">
+            <pre>queryClient.removeQueries({ queryKey: ordersKeys.all })
+queryClient.removeQueries({ queryKey: addressKeys.all })
+// …six more, then:
+dispatch(clearCart())</pre>
+          </div>
+          <p>
+            It also made growth cheap. Adding a domain is a mechanical three-file operation against an
+            established pattern, so feature velocity stayed flat as the surface area grew to sixteen.
+          </p>
+
+          <h3>Two kinds of state, kept apart</h3>
+          <p>
+            <strong>React Query owns everything the server knows</strong> — menus, carts, orders, addresses,
+            coupons. Two retries, five-minute stale time, and no refetch on window focus, because a phone
+            that backgrounds and returns shouldn't stampede the API.
+          </p>
+          <p>
+            <strong>Redux owns only what the client knows</strong>, which is exactly one thing: the
+            in-progress cart. It's the single piece of state that must survive a hard reload, a stray
+            back-navigation and a bounce out to a payment gateway, so it is persisted to
+            <span class="mono">localStorage</span> under a namespaced key. Nothing else lives there.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Runtime multi-tenancy</h2>
+          <p>
+            The app cannot render anything until it knows which brand it is. The boot sequence is a
+            deliberate two-step chain: an app-details call resolves the brand and pins an
+            <span class="mono">x-brand-code</span> header onto the axios instance, and only once that
+            succeeds does the brand-details query fire. Everything downstream — currency, available
+            services, payment gateway, contact metadata, and the flag controlling whether login is
+            required — comes from that payload.
+          </p>
+          <p>
+            While the chain runs, the app renders a layout-matched skeleton. If it fails, an error screen
+            with a retry — never a blank page.
+          </p>
+          <p>
+            A parallel mechanism handles the ordering <em>channel</em> rather than the brand: a second
+            header flips between the standard web app and QR ordering, which changes which menu the
+            backend serves and how the order is attributed. The same screens, the same cart, different
+            pricing and provenance.
+          </p>
+          <h3>What onboarding a new brand actually costs</h3>
+          <ol>
+            <li>Set the brand key in that tenant's env file</li>
+            <li>Define the brand colour</li>
+            <li>Build with that mode, and deploy through the existing per-tenant pipeline</li>
+          </ol>
+          <p>
+            That's the whole frontend cost. Which features a brand gets — services, payment methods,
+            coupon visibility, whether an account is required — is toggled from the backend and resolved
+            at runtime, so most brand-level changes need no frontend release at all. The design target
+            was that adding the fifth brand should cost the same as adding the second;
+            <strong>4+ brands live today</strong> is the evidence it held.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Problems worth the design time</h2>
+
+          <h3>The menu doesn't come from one endpoint</h3>
+          <p>
+            The backend exposes menu data as two separate resources: a flat item catalogue (every item,
+            its prices per service type, its customisation groups, its tax rates) and a menu builder (the
+            category → sub-category → item ordering, which differs per point-of-sale). Neither is
+            renderable alone.
+          </p>
+          <p>
+            A single hook fetches both in parallel and merges them in a memoised transform — catalogue
+            items and option groups indexed into <span class="mono">Map</span>s for O(1) lookup, then the
+            builder tree walked in sequence order, hydrating each item reference. Categories that end up
+            empty after hydration are dropped rather than rendered as bare headings. Pricing resolves
+            during the merge, so the same item is priced correctly for dine-in versus delivery without any
+            component knowing pricing rules exist. Consumers see one
+            <span class="mono">{ data, isLoading, isError, refetch }</span> surface and never learn there
+            were two requests.
+          </p>
+
+          <h3>When is "the same item" the same cart line?</h3>
+          <p>
+            Two Margheritas, one with extra cheese and one without olives, are not the same line — but two
+            identical ones should merge into a quantity of 2. Every line therefore derives a
+            <strong>deterministic identity hash</strong> from the item UUID plus its customisation
+            selections plus its removed ingredients, with option sequence numbers and group keys sorted
+            before hashing so selection <em>order</em> can never produce a false mismatch.
+          </p>
+          <p>
+            That one decision cascades through the whole cart: adds merge by hash instead of pushing
+            duplicates; editing a line recomputes the hash and merges it into an existing line if the edit
+            made them identical; and quick-remove on a menu card can detect that an item has several
+            configured variants in the cart and open a picker instead of guessing which to decrement.
+          </p>
+
+          <h3>Safari kills payment popups</h3>
+          <p>
+            The gateway has to open in a new tab, but its URL only exists after two round-trips. Safari's
+            popup blocker only permits <span class="mono">window.open</span> inside the synchronous call
+            stack of a user gesture, so opening the tab after the awaits fails silently.
+          </p>
+          <p>
+            The fix is to open a blank tab synchronously on click and hold the reference in a
+            <strong>module-level</strong> variable — outside the React tree, so it survives the route
+            change that immediately follows — then set its location once the URL arrives. If the popup was
+            blocked anyway, the flow degrades to a same-tab redirect rather than dead-ending. The
+            status page later closes that tab programmatically once payment confirms.
+          </p>
+
+          <h3>Waiting for a payment you can't observe</h3>
+          <p>
+            After redirecting to the gateway there is no callback. The status page polls the transaction
+            endpoint on a <strong>self-terminating interval</strong> — every three seconds while pending,
+            stopping the moment it resolves or the link expires — and keeps polling in the background so a
+            guest who switches tabs to pay returns to an updated page. Four terminal states are handled
+            distinctly: success, failed, expired and API-error, each with its own copy and its own next
+            action rather than one generic apology.
+          </p>
+
+          <h3>Scroll-spy that survives its own scrolling</h3>
+          <p>
+            The menu's sticky category bar highlights the section in view. The naïve version fights itself:
+            tapping a tab triggers a smooth scroll, the observer fires for every section flying past, and
+            the highlight lands on the wrong tab by the time things settle.
+          </p>
+          <p>
+            The hook suppresses observer updates during programmatic scroll and re-enables them only once
+            scrolling has genuinely <em>settled</em> — detected with a debounced scroll listener rather
+            than a fixed timeout, because a jump from the first category to the last takes well over a
+            second — with a 1.5s safety net for the case where the target was already in view and no
+            scroll event ever fired. Section detection picks the highest intersection <em>ratio</em> across
+            an eleven-step threshold array, not simply the first intersecting element, so tall and short
+            sections behave the same.
+          </p>
+
+          <h3>Modals that respect the phone's back button</h3>
+          <p>
+            On a phone, dismissing a sheet with the back gesture is expected behaviour — but a
+            <span class="mono">useState</span> modal doesn't participate in history, so back exits the
+            whole page instead. Modal state for the item sheet, the cart drawer and the address flow is
+            therefore driven by a <strong>URL search param</strong>: opening pushes a history entry and the
+            back gesture pops it naturally. Programmatic closes check whether the param is still there
+            before calling back, so the two paths can't double-pop the stack.
+          </p>
+
+          <h3>A local cart and a server cart that must agree</h3>
+          <p>
+            Pricing, taxes, delivery fees and coupon maths are all server-authoritative, so the bill can
+            only come from a server-side cart — but the guest edits locally and fast. A debounced sync
+            creates or updates the server cart and refetches the bill; because a fast editor can outrun the
+            network, <strong>each run takes a monotonically increasing ticket and only commits if it is
+            still the newest</strong>, so a slow earlier response can never overwrite a fast later one. If
+            the persisted cart UUID has gone stale — the guest returned days later — the update fails, the
+            UUID is cleared, and a fresh cart is created transparently.
+          </p>
+
+          <h3>Ordering as a guest, tracking as a guest</h3>
+          <p>
+            QR guests have no account, so there is nowhere server-side to attach "your orders" to. Orders
+            from a QR session are recorded in cookies keyed by table ID and hydrated through the
+            order-details endpoint. The list self-cleans: an order that reaches a terminal status removes
+            itself, and so does one whose lookup 404s — so a table's QR page never accumulates stale
+            entries across guests.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Quality practices</h2>
+          <p>
+            <strong>Three states, always.</strong> Every data-fetching view handles loading, error and
+            empty deliberately. Loading is a <em>layout-matched skeleton</em>, never a spinner — the app
+            skeleton mirrors the header and service grid, the menu skeleton mirrors item rows — so the page
+            doesn't jump when data lands. Error states carry a retry; empty states carry a message and
+            usually a CTA. Bare spinners are reserved for in-button mutation feedback.
+          </p>
+          <p>
+            <strong>Failure containment.</strong> An error boundary wraps the app shell and offers
+            retry-in-place rather than a reload. The axios response interceptor normalises two different
+            failure shapes — HTTP errors, and <span class="mono">200 OK</span> responses carrying a
+            non-zero error code — into a single error type, so no component ever inspects a raw axios
+            error, and it clears the token on 401.
+          </p>
+          <p>
+            <strong>Security hygiene.</strong> CMS-authored HTML is sanitised with DOMPurify before
+            injection. Access tokens are attached by interceptor only; no component touches auth headers.
+          </p>
+          <p>
+            <strong>Design-system discipline.</strong> 22 shadcn/ui primitives added via CLI and never
+            hand-edited — feature components compose them rather than forking them. Conditional classes go
+            through a single helper. Layout uses CSS logical properties throughout, so right-to-left
+            support is structural rather than something to retrofit later; no RTL brand has shipped yet,
+            so that is readiness rather than a delivered feature.
+          </p>
+          <p>
+            <strong>Type safety.</strong> Strict TypeScript with no <span class="mono">any</span> and no
+            <span class="mono">@ts-ignore</span>. Typecheck and lint gate every change, and production
+            builds run the compiler before Vite.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Stack, and why</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Choice</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>React 19</td>
+                  <td>Chosen for longevity rather than features — it had just gone stable, so the project starts
+                    on the current major instead of inheriting an upgrade within months</td>
+                </tr>
+                <tr>
+                  <td>TypeScript (strict)</td>
+                  <td>End-to-end typing from the API envelope through to component props</td>
+                </tr>
+                <tr>
+                  <td>Vite 7</td>
+                  <td>Minimal boilerplate and small output, with first-class multi-mode env handling — which is
+                    exactly what per-tenant builds need</td>
+                </tr>
+                <tr>
+                  <td>Tailwind CSS 4 + shadcn/ui</td>
+                  <td>Token-driven theming for white-labelling; accessible Radix primitives owned in-repo rather
+                    than a black-box dependency</td>
+                </tr>
+                <tr>
+                  <td>TanStack Query 5</td>
+                  <td>So caching and request lifecycle aren't hand-managed — it owns the loading, error and stale
+                    states that would otherwise be reimplemented on every screen</td>
+                </tr>
+                <tr>
+                  <td>Redux Toolkit + redux-persist</td>
+                  <td>The cart must survive reloads, back-navigation and a gateway round-trip. It is the only
+                    thing in the store</td>
+                </tr>
+                <tr>
+                  <td>React Router 7</td>
+                  <td>Nested layout shells, and URL-driven modal state for the back-button behaviour above</td>
+                </tr>
+                <tr>
+                  <td>Axios</td>
+                  <td>Interceptor-based auth, brand headers and error normalisation in one place</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What I'd build next</h2>
+          <p>
+            I keep a running list of what's weak and rank it by blast radius rather than by how easy it is
+            to fix. Measuring the production build gave the top item away immediately.
+          </p>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4m0 4h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <p><strong>Measured, not estimated:</strong> the production bundle is a single 430 KB gzipped JavaScript
+              chunk with no route-level code splitting. Every visitor parses the whole application before first
+              meaningful paint — including a QR diner who will only ever touch two screens but still downloads the
+              camera scanner, the maps wrapper, the date picker and the carousel.</p>
+          </div>
+          <ul>
+            <li><strong>Route-level code splitting.</strong> The highest-leverage change available, and low-risk:
+              the layout-matched skeletons that already exist are ready-made <span class="mono">Suspense</span>
+              fallbacks. On mid-range phones over restaurant Wi-Fi — the exact device and network this app was
+              designed for — it's the difference that would actually be felt.</li>
+            <li><strong>Test coverage, starting where a silent break costs most.</strong> E2E across the five
+              ordering journeys is the goal; I'd begin with unit tests on the three pure functions where a quiet
+              failure would be hardest to trace — the cart identity hash, the menu merge and the checkout payload
+              builder.</li>
+            <li><strong>Tightening the theming layer</strong> so brand colour propagates through every screen from
+              a single token. The architecture is right and re-skinning is designed to be one variable; finishing
+              the job means replacing the colour literals that a two-week deadline left behind, as one dedicated
+              reviewable pass rather than opportunistically.</li>
+            <li><strong>Decomposing the two largest pages.</strong> The cart and menu pages both mix orchestration
+              with layout. Extracting the checkout hook and routing both QR paths through the existing mutation
+              hook removes around 150 lines — and makes the checkout flow testable, which loops straight back to
+              the point above.</li>
+            <li><strong>A measured baseline.</strong> The lazy sections and skeletons were reasoned design choices,
+              never validated against a benchmark. Before doing the code splitting I'd want a real before and
+              after, so the improvement is a number rather than an assertion.</li>
+          </ul>
+        </div>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="/projects/ai-chat-agent"><small>Previous project</small><span>← AI Chat Agent</span></a>
+          <a href="/projects/ar-plugin" style="text-align:right"><small>Next project</small><span>AR Visualization
+              Plugin
+              →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>

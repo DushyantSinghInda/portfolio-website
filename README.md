@@ -71,7 +71,7 @@ browsers and crawlers request `/favicon.ico` directly regardless of `<link>` tag
 ## Preview locally
 
 ```powershell
-cd E:\Project_Knowledge_Base\protfolio-website
+cd E:\Project_Knowledge_Base\portfolio-website
 python tools\serve.py
 ```
 
@@ -100,6 +100,7 @@ to the placeholder if it's missing. Add the file, refresh, it appears.
 |---|---|
 | `screenshots/auditiq/` | `01-platform-admin-dashboard.png`, `02-audit-template-builder.png`, `03-corrective-actions.png`, `04-temperature-monitoring.png` |
 | `screenshots/ai-chat-agent/` | `01-chat-widget.png`, `02-admin-dashboard.png`, `03-unanswered-questions.png`, `04-live-chat-handoff.png` |
+| `screenshots/restaurant-ordering/` | `01-qr-ordering.png`, `02-menu-customisation.png`, `03-cart-checkout.png`, `04-order-tracking.png` |
 | `screenshots/ar-plugin/` | `01-ar-viewer.png`, `02-client-dashboard.png`, `03-product-management.png`, `04-analytics.png` |
 | `screenshots/document-service/` | `01-api-reference.png`, `02-upload-response.png` |
 | `screenshots/blog-automation/` | `01-blog-generation.png`, `02-live-progress-sse.png`, `03-admin-panel.png`, `04-gamification.png` |
