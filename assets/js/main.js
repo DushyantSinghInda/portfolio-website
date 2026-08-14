@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dushyant Singh — Portfolio
+   Dushyant Singh Inda — Portfolio
    Vanilla JS. No dependencies, no build step.
    ========================================================================== */
 (function () {
@@ -430,22 +430,47 @@
   }
 
   /* ------------------------------------------------------------------
-     Screenshots: show the real image once it loads, otherwise keep the
-     placeholder. Drop a correctly-named file in and it appears — no
-     markup change needed.
+     Screenshots: show the real image once it loads. If the file isn't
+     there yet the whole figure comes out, and a gallery left with
+     nothing in it comes out too — an empty frame reads as a broken
+     page, so we show no frame at all rather than a stand-in.
+
+     Drop a correctly-named file in and it appears — no markup change
+     needed. Expected filenames are listed in README.md.
      ------------------------------------------------------------------ */
   function initShots() {
-    $$('.shot__frame img').forEach(function (img) {
-      var ph = img.parentNode.querySelector('.shot__ph');
+    var frames = $$('.shot__frame img');
+    if (!frames.length) return;
 
-      var reveal = function () {
-        img.hidden = false;
-        if (ph) ph.remove();
-      };
+    // Galleries touched by this pass, so we only re-check the ones that
+    // could have lost a figure.
+    var galleries = [];
 
-      if (img.complete && img.naturalWidth > 0) { reveal(); return; }
+    var track = function (fig) {
+      var g = fig.closest('.gallery');
+      if (g && galleries.indexOf(g) === -1) galleries.push(g);
+    };
+
+    var prune = function () {
+      galleries.forEach(function (g) {
+        if (!g.querySelector('.shot')) g.remove();
+      });
+    };
+
+    frames.forEach(function (img) {
+      var fig = img.closest('.shot');
+      if (!fig) return;
+      track(fig);
+
+      var reveal = function () { img.hidden = false; };
+      var drop = function () { fig.remove(); prune(); };
+
+      if (img.complete) {
+        if (img.naturalWidth > 0) reveal(); else drop();
+        return;
+      }
       img.addEventListener('load', reveal);
-      img.addEventListener('error', function () { img.remove(); });
+      img.addEventListener('error', drop);
     });
   }
 

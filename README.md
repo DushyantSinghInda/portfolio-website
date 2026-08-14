@@ -1,6 +1,6 @@
 # dushyantsingh.thefinlytic.com
 
-Personal portfolio of **Dushyant Singh** — Backend & AI Engineer.
+Personal portfolio of **Dushyant Singh Inda** — Backend & AI Engineer.
 
 Plain HTML / CSS / JavaScript. **No build step, no dependencies, no npm install.**
 What's in this repo is exactly what gets deployed.
@@ -92,9 +92,14 @@ write, reloads, writes again, and the server reloads forever without ever servin
 
 ## Adding screenshots
 
-Drop a PNG at the exact path shown in the grey placeholder box on each case study page.
-**No HTML edit is needed** — the page tries to load the image on every visit and only falls back
-to the placeholder if it's missing. Add the file, refresh, it appears.
+Drop a PNG at one of the exact paths in the table below. **No HTML edit is needed** — the page
+tries to load every image on each visit; the ones that load are shown, the ones that 404 have their
+whole frame taken out of the DOM by `initShots()`. A gallery left with nothing in it removes
+itself, so a case study with no screenshots yet simply has no gallery rather than a row of empty
+boxes. Add the file, refresh, it appears.
+
+The markup for all 26 frames is already in the pages — it is only ever hidden at runtime, never
+deleted from the source. Nothing needs re-adding when the files arrive.
 
 | Project | Expected files |
 |---|---|
@@ -109,8 +114,12 @@ to the placeholder if it's missing. Add the file, refresh, it appears.
 Frames are **16:10**, so screenshots near that ratio crop best (1600×1000 is ideal).
 **Blur or redact all client data, names, logos and PII before saving.** These go on a public site.
 
-Different filenames are fine — just update the matching `<img src>` and the `<small>` hint in the
-case study page.
+Filenames must match exactly. A file with any other name sits in the folder doing nothing — the
+page never looks for it, and `git add .` still publishes it. If you want a different name, change
+the matching `<img src>` in the case study page too.
+
+With JavaScript off the galleries are hidden entirely (`html:not(.js) .gallery`), since the reveal
+depends on the load event. The surrounding copy carries the same points, so nothing is lost.
 
 ---
 
