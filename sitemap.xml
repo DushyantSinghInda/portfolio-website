@@ -5,11 +5,11 @@
        changes materially. A lastmod that always says "today" is discounted. -->
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/auditiq</loc>
-    <lastmod>2026-08-02</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/ai-chat-agent</loc>
@@ -21,18 +21,10 @@
   </url>
   <url>
     <loc>https://dushyantsingh.thefinlytic.com/projects/ar-plugin</loc>
-    <lastmod>2026-08-03</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
-    <loc>https://dushyantsingh.thefinlytic.com/projects/document-service</loc>
-    <lastmod>2026-08-02</lastmod>
-  </url>
-  <url>
-    <loc>https://dushyantsingh.thefinlytic.com/projects/blog-automation</loc>
-    <lastmod>2026-08-02</lastmod>
-  </url>
-  <url>
-    <loc>https://dushyantsingh.thefinlytic.com/projects/matrimonial-platform</loc>
-    <lastmod>2026-08-02</lastmod>
+    <loc>https://dushyantsingh.thefinlytic.com/projects/message-relay</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

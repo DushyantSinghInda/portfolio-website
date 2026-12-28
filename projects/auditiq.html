@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://dushyantsingh.thefinlytic.com/projects/auditiq">
   <meta property="og:title" content="AuditIQ — Multi-Tenant Food Safety Audit SaaS">
   <meta property="og:description"
-    content="Database-per-tenant isolation, 24 domain modules, 177 REST endpoints and SLA-driven corrective action workflows.">
+    content="Database-per-tenant isolation, 35 backend modules, 490 REST endpoints and SLA-driven corrective action workflows.">
   <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -82,7 +82,7 @@
       },
       "image": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg",
       "datePublished": "2026-08-02T00:00:00+05:30",
-      "dateModified": "2026-08-02T00:00:00+05:30",
+      "dateModified": "2026-12-28T00:00:00+05:30",
       "inLanguage": "en",
       "keywords": [
         "NestJS",
@@ -160,8 +160,7 @@
           <span class="pill">Multi-Tenant SaaS</span>
           <span class="pill">Compliance</span>
           <span class="pill">New Zealand hospitality</span>
-          <span class="pill pill--wip"><span class="status-dot status-dot--wip" aria-hidden="true"></span>In active
-            development</span>
+          <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live in production</span>
         </div>
 
         <h1>AuditIQ</h1>
@@ -172,11 +171,11 @@
         </p>
 
         <div class="case-hero__cta">
-          <span class="pill">NestJS 10</span>
-          <span class="pill">Next.js 14</span>
+          <span class="pill">NestJS 11</span>
+          <span class="pill">Next.js 16</span>
           <span class="pill">MongoDB 7</span>
           <span class="pill">Redis + Bull</span>
-          <span class="pill">Stripe</span>
+          <span class="pill">AWS</span>
         </div>
       </div>
     </section>
@@ -185,11 +184,11 @@
       <div class="container container--narrow">
 
         <div class="metrics reveal">
-          <div class="metric"><b>24</b><span>Backend domain modules</span></div>
-          <div class="metric"><b>177</b><span>REST endpoints</span></div>
-          <div class="metric"><b>45</b><span>Web admin pages</span></div>
-          <div class="metric"><b>4</b><span>Roles across 3 portals</span></div>
-          <div class="metric"><b>19</b><span>Docker Compose services</span></div>
+          <div class="metric"><b>35</b><span>Backend modules</span></div>
+          <div class="metric"><b>490</b><span>REST endpoints</span></div>
+          <div class="metric"><b>93</b><span>Web pages</span></div>
+          <div class="metric"><b>7</b><span>User roles</span></div>
+          <div class="metric"><b>3,700+</b><span>Automated test cases</span></div>
         </div>
 
         <div class="gallery reveal" style="margin-bottom:3rem">
@@ -208,7 +207,7 @@
               <img src="../assets/img/screenshots/auditiq/02-audit-template-builder.png"
                 alt="AuditIQ audit template builder" loading="lazy" hidden>
             </div>
-            <figcaption>Audit template builder with versioning</figcaption>
+            <figcaption>Audit template builder</figcaption>
           </figure>
 
           <figure class="shot">
@@ -247,71 +246,56 @@
           <p>
             AuditIQ digitises the whole record chain, automatically raises corrective actions when
             something fails, escalates them when they go overdue, and keeps every organisation's data in
-            a <strong>physically separate database</strong>.
+            its <strong>own database</strong>.
           </p>
         </div>
 
         <div class="case-block reveal">
           <h2>My role</h2>
           <p>
-            I built the backend and the web platform: a NestJS API with database-per-tenant isolation
-            across 24 domain modules, and a Next.js admin portal serving role-scoped experiences for
-            platform admins, organisation admins and site managers. The API also exposes the batch and
-            offline-sync endpoints consumed by mobile clients.
+            I built the backend and the web platform, and led the work that took it to production. That
+            covers a NestJS API with a separate database for each organisation, and a Next.js portal that
+            serves platform admins, organisation admins, managers, auditors, staff and viewers. The API
+            also has a dedicated set of endpoints for the mobile app.
           </p>
           <ul>
-            <li>Multi-tenant architecture (database-per-tenant) and connection lifecycle management</li>
-            <li>NestJS backend API — 24 domain modules, 177 endpoints</li>
-            <li>Next.js 14 admin portal with three role-scoped dashboards</li>
+            <li>Multi-tenant backend: 35 NestJS modules and 490 endpoints</li>
+            <li>Next.js 16 admin portal with role-specific dashboards</li>
             <li>MongoDB schema design across the platform and tenant databases</li>
-            <li>RBAC, permission boundaries, JWT authentication</li>
-            <li>Stripe billing with plan-based resource limits and dunning</li>
-            <li>Bull queue background jobs, evidence storage via the Document Service</li>
-            <li>Audit scoring engine and corrective action workflow</li>
-            <li>Offline batch sync API and a shared TypeScript contract library</li>
-            <li>Docker Compose infrastructure and observability stack</li>
+            <li>Role-based access control, tenant boundaries and JWT authentication</li>
+            <li>Audit scoring and the corrective action workflow</li>
+            <li>Offline sync for the mobile app</li>
+            <li>Notifications across the in-app inbox, live socket, push and email</li>
+            <li>Private file storage on Amazon S3 with direct uploads and signed URLs</li>
+            <li>AWS infrastructure in Terraform, plus the CI and blue/green release pipeline</li>
           </ul>
         </div>
 
         <div class="case-block reveal">
           <h2>Architecture</h2>
-          <div class="diagram diagram--wide">
-            <pre>        ┌─────────────────┐   ┌─────────────────┐   ┌─────────────────┐
-        │  Web Admin      │   │  Web Admin      │   │  Mobile API     │
-        │  Platform Admin │   │  Org Admin /    │   │  Clients        │
-        │                 │   │  Site Manager   │   │  (batch sync)   │
-        └────────┬────────┘   └────────┬────────┘   └────────┬────────┘
-                 │                     │                     │
-                 └─────────────────────┼─────────────────────┘
-                                       ▼
-                          ┌────────────────────────┐
-                          │   NestJS API (v1)      │
-                          └───────────┬────────────┘
-                                      │
-                    Global Request Pipeline (in order)
-                                      │
-        CorrelationId → RateLimit → TenantResolver Middleware
-                                      │
-              JwtAuthGuard → RolesGuard → TenantGuard
-                                      │
-        ValidationPipe → TenantInterceptor → Logging → Transform → Timeout
-                                      │
-                    ┌─────────────────┴─────────────────┐
-                    ▼                                   ▼
-         TenantConnectionManager                24 Domain Modules
-         (LRU cache, max 100,                   audit · template · task
-          30 min TTL)                           corrective-action
-                    │                           temperature · cleaning
-        ┌───────────┴───────────┐               equipment · training
-        ▼                       ▼               document · report · site
- Platform DB            Tenant DB per org       organisation · user · auth
- auditiq_platform    auditiq_tenant_&lt;slug&gt;      billing · notification
- - organisations     - audits                   scheduler · file · support
- - platform users    - templates                settings · form-builder
- - subscriptions     - tasks / CARs             food-safety · platform
- - settings          - temperature readings
-                     - cleaning records
-                     - reports / documents</pre>
+          <div class="diagram">
+            <pre>Web admin  ·  Verifier portal  ·  Mobile app (offline sync)
+ │
+ ▼
+NestJS API
+ │  JwtAuthGuard → TenantGuard → RolesGuard
+ │  ValidationPipe → controller → service
+ │
+ ├── Platform database
+ │     organisations · users · shared library · settings
+ │
+ ├── Tenant databases (one per organisation)
+ │     audits · templates · tasks · corrective actions
+ │     temperatures · sites · documents
+ │
+ ├── Amazon S3
+ │     private files, direct uploads, signed URLs
+ │
+ └── Redis + Bull queues
+       │
+       ▼
+     Worker process
+       email · push · document generation · scheduled jobs</pre>
           </div>
         </div>
 
@@ -319,23 +303,21 @@
           <h2>Multi-tenancy: isolation at the database level</h2>
           <p>
             Tenancy is enforced at the database level rather than by a <span class="mono">tenantId</span>
-            column. That choice costs more in operational complexity, and buys the one property regulated
-            clients actually ask about during procurement.
+            column alone. That choice costs more in operational complexity, and buys the one property
+            regulated clients actually ask about during procurement.
           </p>
           <ul>
-            <li><strong>Platform DB</strong> (<span class="mono">auditiq_platform</span>) holds shared data:
-              organisations, platform users, subscriptions, global settings.</li>
-            <li><strong>Tenant DB</strong> (<span class="mono">auditiq_tenant_&lt;slug&gt;</span>) is created per
-              organisation and holds all operational data — audits, templates, tasks, CARs, temperature readings,
-              cleaning records, documents and reports.</li>
-            <li><strong>Connection management</strong> — <span class="mono">TenantConnectionManager</span> maintains an
-              LRU cache of live Mongoose connections: max 100 connections, 30-minute TTL, idle eviction sweep every 5
-              minutes, LRU eviction at the cap.</li>
-            <li><strong>Two hosting tiers</strong> — Tier 2 (dedicated database on the AuditIQ cluster) and Tier 3
-              (BYOD, where the client supplies their own MongoDB connection string).</li>
-            <li><strong>Context resolution</strong> — tenant identity is resolved from the <span
-                class="mono">X-Tenant-Id</span> header or the JWT <span class="mono">tenantId</span> claim by
-              middleware, verified by a guard, and injected into services by an interceptor.</li>
+            <li><strong>Platform database</strong> holds shared data: organisations, users, the template library and
+              global settings.</li>
+            <li><strong>Tenant databases</strong> are created one per organisation and hold the operational data:
+              audits, templates, tasks, corrective actions, temperature readings and documents.</li>
+            <li><strong>Two hosting options</strong>: a dedicated database on the platform's own cluster, or a
+              connection string the client supplies. A supplied database is validated with a real read and write
+              before the tenant is activated.</li>
+            <li><strong>Context resolution</strong>: the tenant comes from the signed JWT, is checked by a guard, and
+              decides which database connection a request uses.</li>
+            <li><strong>Bounded connections</strong>: each organisation gets at most 10 database connections, and idle
+              ones close after 30 seconds, so adding organisations doesn't slowly use up the server.</li>
           </ul>
           <div class="callout">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -343,24 +325,18 @@
               <circle cx="12" cy="12" r="10" />
               <path d="M12 16v-4m0-4h.01" />
             </svg>
-            <p>The result: a query in one organisation <strong>physically cannot reach</strong> another organisation's
-              collections. Not "shouldn't" — cannot.</p>
+            <p>The result: a query runs on a connection bound to <strong>one organisation's database</strong>. A
+              forgotten filter can't return another organisation's records, because they aren't there.</p>
           </div>
-          <p>
-            Worth stating plainly: the platform is still pre-launch, so this is a decision I defend on design
-            reasoning and the isolation guarantees it produces — not on production evidence. The connection-cache
-            limits and eviction policy are sized from expected tenant counts and MongoDB connection costs, and I'd
-            expect real traffic to move those numbers.
-          </p>
         </div>
 
         <div class="case-block reveal">
           <h2>Layered authorisation</h2>
           <p>
-            Four roles in a strict hierarchy: <span class="mono">PLATFORM_ADMIN</span> &gt;
-            <span class="mono">ORG_ADMIN</span> &gt; <span class="mono">SITE_MANAGER</span> &gt;
-            <span class="mono">STAFF</span>. Enforcement is deliberately layered so no single failure
-            exposes data.
+            Inside the product there are six roles: platform admin, organisation admin, manager, auditor,
+            staff and viewer. A seventh, the verifier, is for people outside the business. The roles don't form a simple ladder. An auditor runs audits but has no access to tasks, while a
+            manager runs tasks and sees only the resulting compliance score. Enforcement is layered so no
+            single check has to be perfect.
           </p>
           <div class="table-wrap">
             <table class="spec-table">
@@ -372,20 +348,17 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>Route grouping</td>
-                  <td>Next.js App Router grouped folders — <span class="mono">(auth)</span>, <span
-                      class="mono">(platform-admin)</span>, <span class="mono">(org-admin)</span>, <span
-                      class="mono">(site-manager)</span> — each with its own layout and navigation</td>
+                  <td>Web portal</td>
+                  <td>Next.js App Router route groups, each with its own layout, navigation and role guard</td>
                 </tr>
                 <tr>
                   <td>Backend</td>
-                  <td><span class="mono">@Roles()</span> decorator plus <span class="mono">RolesGuard</span> on every
-                    controller method, with <span class="mono">@CurrentUser()</span> and <span
-                      class="mono">@CurrentTenant()</span> supplying scope</td>
+                  <td><span class="mono">@Roles()</span> with <span class="mono">RolesGuard</span>, backed by shared
+                    role definitions for each feature area</td>
                 </tr>
                 <tr>
                   <td>Data scope</td>
-                  <td>Site managers see only their site; staff see only their assigned tasks and audits</td>
+                  <td>Managers are limited to the sites they're assigned to, inside the query itself</td>
                 </tr>
                 <tr>
                   <td>Tenant boundary</td>
@@ -399,133 +372,126 @@
         <div class="case-block reveal">
           <h2>Audit execution &amp; escalation</h2>
           <div class="diagram">
-            <pre>Audit submitted (single or batched offline sync)
+            <pre>Audit submitted (online, or replayed by offline sync)
  │
  ▼
-POST /audits/:id/submit  ·  POST /audits/sync/batch
- │
- ▼
-Audit Scoring Engine
- │  pass ≥ 80  ·  conditional 60–79  ·  fail &lt; 60
+Audit scoring
+ │  default: pass ≥ 80 · conditional 60–79 · fail &lt; 60
  │  critical-flag detection
  ▼
-Auto-create Corrective Action (CAR)
+Corrective Action (CAR) raised automatically
  │
  ▼
-CAR Workflow:  Open → InProgress → Resolved → Closed
-                        ▲                │
-                        └──── Reject ────┘
+CAR workflow:  Open → In progress → Resolved → Closed
+                          ▲            │
+                          └── Reject ──┘
  │
  ▼
-SLA Timers by severity
+SLA by severity
  Critical 4h · High 24h · Medium 72h · Low 168h
  │
  ▼
-Bull Queue Jobs (Redis)
- ├── overdue-escalation.job     → escalate to next management level
- ├── recurring-task.job         → regenerate recurring tasks
- ├── report-generation.job      → scheduled PDF reports
- └── backup-reminder.job
+Hourly escalation job, up to 3 levels
+ Level 1 → site managers · Levels 2–3 → organisation admins
  │
  ▼
-Notification Service  →  Email · Push · In-app
- │
- ▼
-Site Manager / Org Admin dashboards</pre>
+Notification pipeline  →  In-app · Live socket · Push · Email</pre>
           </div>
 
-          <h3>Template lifecycle</h3>
+          <h3>Templates and history</h3>
           <ul>
-            <li>Templates are authored in a section/question builder and saved with automatic versioning. Every version
-              is retained, so audits completed against an older version stay intact.</li>
-            <li>A library of NZ system templates can be imported into a tenant, then customised, published and assigned
-              to specific sites.</li>
-            <li>Audits are created from a published template — scheduled or recurring.</li>
-            <li>On submission the scoring engine computes a result and flags critical failures; failed and critical
-              items automatically raise Corrective Actions.</li>
+            <li>Templates are written in a section and question builder, or imported from a shared library and then
+              customised.</li>
+            <li>Each audit keeps its own copy of the questions, so editing a template never rewrites an audit that has
+              already been done.</li>
+            <li>When a library template changes, organisations are told their copy is behind and can preview the
+              differences before updating.</li>
+            <li>Escalations are claimed with a conditional update, so two overlapping runs can't escalate the same
+              action twice.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Read-only access for outside verifiers</h2>
+          <p>
+            A food safety verifier needs to read a business's records without becoming a user of that
+            business. The team built a verifier portal that gives them their own way in, on terms the
+            business sets.
+          </p>
+          <ul>
+            <li><strong>Limited by grant.</strong> The business chooses the sites, the dates, the sections to share and
+              when access ends.</li>
+            <li><strong>No password to manage.</strong> Verifiers sign in with a one-time code sent to their email. The
+              response never reveals whether an address has access.</li>
+            <li><strong>Ending access works at once.</strong> The grant is checked again on every request, so a valid
+              token is no use after the business withdraws it.</li>
+            <li><strong>Everything is logged.</strong> The business can see what a verifier opened and when.</li>
+            <li><strong>One pack to take away.</strong> Records and registers for a site can be downloaded as a PDF or
+              CSV, marked with who it was prepared for.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Records that follow the rules</h2>
+          <p>
+            A digital form can still accept a bad answer. Where the food safety rules are clear, the
+            server applies them.
+          </p>
+          <ul>
+            <li>Cooking checks judge time and temperature together, and cooling checks have limits at each stage.</li>
+            <li>Staff sickness records end with a manager's return-to-work decision, and a return that comes too soon
+              is refused with the reason.</li>
+            <li>Allergen, supplier and equipment registers sit alongside the daily records.</li>
+            <li>Completed records print in the layout of New Zealand's official record sheets.</li>
           </ul>
         </div>
 
         <div class="case-block reveal">
           <h2>Offline-first field clients</h2>
           <p>
-            Commercial kitchens are not known for reliable Wi-Fi. Batch endpoints
-            (<span class="mono">POST /audits/sync/batch</span>,
-            <span class="mono">POST /temperature/readings/sync</span>) accept bulk data captured offline,
-            so field clients can queue work and replay it when connectivity returns.
+            Commercial kitchens are not known for reliable Wi-Fi. The mobile app queues audits and task
+            completions while it's offline, then sends them through one sync endpoint
+            (<span class="mono">POST /mobile/sync</span>) that also returns what changed on the server.
           </p>
           <p>
-            The hard part isn't accepting the payload — it's accepting <strong>out-of-order, delayed
-              writes</strong> without corrupting scoring or raising duplicate corrective actions for the
-            same failure.
+            Accepting the payload is the easy part. The harder case is a phone that sent its work, lost the
+            response and tries again. A repeated task completion from the same person is recognised and
+            reported as synced, a completed audit can't be submitted twice, and one bad item comes back as
+            an error without blocking the rest of the queue. Replayed work goes through the same scoring and
+            corrective-action code as work done online.
           </p>
         </div>
 
         <div class="case-block reveal">
-          <h2>Billing &amp; plan limits</h2>
-          <p>Four plans, with limits checked before resource creation rather than after:</p>
-          <div class="table-wrap">
-            <table class="spec-table">
-              <thead>
-                <tr>
-                  <th>Plan</th>
-                  <th>Sites</th>
-                  <th>Users</th>
-                  <th>Storage</th>
-                  <th>Monthly</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Trial</td>
-                  <td>1</td>
-                  <td>5</td>
-                  <td>1 GB</td>
-                  <td>$0 · 14 days</td>
-                </tr>
-                <tr>
-                  <td>Starter</td>
-                  <td>5</td>
-                  <td>20</td>
-                  <td>50 GB</td>
-                  <td>$99</td>
-                </tr>
-                <tr>
-                  <td>Professional</td>
-                  <td>50</td>
-                  <td>100</td>
-                  <td>500 GB</td>
-                  <td>$299</td>
-                </tr>
-                <tr>
-                  <td>Enterprise</td>
-                  <td>1000</td>
-                  <td>1000</td>
-                  <td>10 TB</td>
-                  <td>$999</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h2>Releases and infrastructure</h2>
           <p>
-            Per-plan feature flags gate advanced reporting, custom templates, automation rules, API
-            access, SSO and dedicated support. A dunning service handles failed-payment retry and the
-            downgrade flow.
+            Production runs on AWS in New Zealand, close to its users, and is defined in Terraform.
           </p>
+          <ul>
+            <li><strong>Blue/green releases.</strong> A new version starts beside the live one and takes traffic only
+              after its health checks pass. If the public smoke checks fail, the release switches back.</li>
+            <li><strong>Separate API and worker processes.</strong> Scheduled jobs and queue consumers run in one
+              worker, so two API slots never run the same job.</li>
+            <li><strong>Backups that get tested.</strong> Backups are scheduled every six hours and taken before each
+              release, and a restore drill compares the restored copy against the original.</li>
+            <li><strong>CI gates.</strong> Linting, type checks, tests, builds and image vulnerability scans run before
+              code can be released. Deploys use short-lived credentials, with no AWS keys stored in GitHub.</li>
+          </ul>
         </div>
 
         <div class="case-block reveal">
           <h2>Challenges worth remembering</h2>
           <ul>
-            <li><strong>Connection exhaustion.</strong> Database-per-tenant is elegant until MongoDB runs out of
-              connections. Solved with an LRU-cached connection manager with TTL and idle eviction.</li>
+            <li><strong>Racing connections.</strong> Right after a deploy, several requests for the same organisation
+              could each open their own database connection, and lookups then failed on models registered on the wrong
+              one. Requests that arrive together now share a single connection attempt.</li>
             <li><strong>BYOD tenants.</strong> Supporting organisations whose database lives entirely outside our
               cluster, without special-casing the whole codebase.</li>
-            <li><strong>Versioning without breakage.</strong> Making audit templates versionable so a template edit
-              never rewrites history on an audit already completed.</li>
-            <li><strong>Idempotent batch sync.</strong> Designing endpoints that tolerate replays and out-of-order
-              writes from unreliable field clients.</li>
-            <li><strong>Three frontends, one codebase.</strong> Keeping platform admin, org admin and site manager
+            <li><strong>Changing templates safely.</strong> Letting organisations edit and update audit templates
+              without rewriting an audit that's already completed.</li>
+            <li><strong>Safe replays.</strong> Handling repeated submissions from phones that lost the first
+              response.</li>
+            <li><strong>Many roles, one codebase.</strong> Keeping the platform admin, organisation and site manager
               experiences coherent without forking the app.</li>
           </ul>
         </div>
@@ -533,46 +499,33 @@ Site Manager / Org Admin dashboards</pre>
         <div class="case-block reveal">
           <h2>Security</h2>
           <p>
-            JWT access and refresh tokens with rotation, bcrypt password
-            hashing, role guards on every route, tenant guards enforcing database isolation, Helmet
-            headers, request rate limiting via <span class="mono">@nestjs/throttler</span> plus custom
-            middleware, <span class="mono">class-validator</span> DTO validation on all inputs,
-            correlation-ID request tracing, a global exception filter, and versioned evidence storage
-            through the Document Service.
+            Short-lived JWT access tokens with rotating refresh tokens, stored only as hashes. Passwords are
+            hashed with bcrypt. Role and tenant guards protect the API, sign-in routes are rate limited, and
+            every request body is validated against a DTO. Uploads go to a private S3 bucket: the server
+            checks each file's owner, size and real type before accepting it, and files are only served
+            through expiring signed URLs. Sign-ins and admin changes are kept in an activity log.
           </p>
-          <div class="callout callout--warn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-              stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 9v4m0 4h.01" />
-              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-            </svg>
-            <p><strong>Known gaps, tracked not hidden:</strong> field-level PII encryption, audit logging of admin
-              actions, API key rotation, WebSocket authentication and per-tenant secret isolation are planned, not
-              shipped.</p>
-          </div>
         </div>
 
         <div class="case-block reveal">
           <h2>What I'd build next</h2>
           <ul>
             <li>Predictive risk scoring per site from historic audit data</li>
-            <li>Automated Food Control Plan verification pack export</li>
-            <li>Real-time WebSocket dashboards for live temperature alerts</li>
             <li>Native IoT temperature probe ingestion</li>
-            <li>Kubernetes deployment with per-tenant resource quotas</li>
-            <li>Read replicas, per-tenant query budgets and circuit breakers around third-party dependencies</li>
+            <li>Per-endpoint and per-tenant performance monitoring</li>
+            <li>Read replicas and per-tenant query budgets</li>
           </ul>
         </div>
 
         <div class="case-block reveal">
           <h2>What I took away</h2>
           <ul>
-            <li>Database-per-tenant isolation and connection lifecycle management at scale</li>
-            <li>Layered authorisation: middleware → guard → interceptor → data scope</li>
-            <li>Bull queue design for SLA and recurrence logic</li>
-            <li>Designing idempotent batch endpoints for unreliable clients</li>
-            <li>Template versioning without breaking historical records</li>
-            <li>Sharing type contracts across NestJS, Next.js and a shared library</li>
+            <li>What database-per-tenant isolation costs to run, as well as what it buys</li>
+            <li>Layered authorisation: tenant guard → role guard → data scope</li>
+            <li>Making scheduled jobs and queue workers safe to run more than once</li>
+            <li>Designing sync endpoints for unreliable clients</li>
+            <li>Changing templates without breaking historical records</li>
+            <li>Releasing without downtime, and rehearsing the rollback</li>
           </ul>
         </div>
 

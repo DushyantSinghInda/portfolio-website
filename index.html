@@ -120,7 +120,7 @@
       "isPartOf": {
         "@id": "https://dushyantsingh.thefinlytic.com/#website"
       },
-      "dateModified": "2026-08-02T00:00:00+05:30",
+      "dateModified": "2026-12-28T00:00:00+05:30",
       "mainEntity": {
         "@id": "https://dushyantsingh.thefinlytic.com/#person"
       },
@@ -232,13 +232,13 @@
         </div>
 
         <div class="hero__stats reveal">
-          <div class="stat"><span class="stat__num">2+</span><span class="stat__label">Years building production
+          <div class="stat"><span class="stat__num">3+</span><span class="stat__label">Years building production
               systems</span></div>
-          <div class="stat"><span class="stat__num">7+</span><span class="stat__label">Production applications
+          <div class="stat"><span class="stat__num">6+</span><span class="stat__label">Production applications
               delivered</span></div>
           <div class="stat"><span class="stat__num">15+</span><span class="stat__label">Internal apps on my document
               service</span></div>
-          <div class="stat"><span class="stat__num">24</span><span class="stat__label">Domain modules in my largest
+          <div class="stat"><span class="stat__num">35</span><span class="stat__label">Backend modules in my largest
               platform</span></div>
         </div>
       </div>
@@ -263,7 +263,7 @@
               reliability, and clean architecture.
             </p>
             <p>
-              Over the past two years I've shipped production SaaS and AI products, and now I'm looking
+              Over the past three years I've shipped production SaaS and AI products, and now I'm looking
               to join a team where I can grow into a senior backend and AI engineer while building
               products that have meaningful impact.
             </p>
@@ -411,8 +411,6 @@
             <ul class="tags">
               <li>RAG</li>
               <li>LLMs</li>
-              <li>LangChain</li>
-              <li>LangGraph</li>
               <li>Qdrant</li>
               <li>OpenAI APIs</li>
               <li>Embeddings</li>
@@ -433,9 +431,7 @@
             <ul class="tags">
               <li>MongoDB</li>
               <li>PostgreSQL</li>
-              <li>MySQL</li>
               <li>Redis</li>
-              <li>Elasticsearch</li>
               <li>Qdrant</li>
             </ul>
           </article>
@@ -454,6 +450,7 @@
               <li>Docker Compose</li>
               <li>CI/CD</li>
               <li>GitHub Actions</li>
+              <li>Terraform</li>
             </ul>
           </article>
 
@@ -474,7 +471,6 @@
               <li>RBAC</li>
               <li>Event-Driven Design</li>
               <li>Message Queues</li>
-              <li>RabbitMQ</li>
               <li>Bull / Redis Queues</li>
             </ul>
           </article>
@@ -511,6 +507,7 @@
             </div>
             <ul class="tags">
               <li>JWT</li>
+              <li>OAuth</li>
               <li>RBAC</li>
               <li>Rate Limiting</li>
               <li>Stripe Webhooks</li>
@@ -586,9 +583,9 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Selected Work</span>
-          <h2>Systems I've designed and shipped</h2>
+          <h2>Systems I've designed and built</h2>
           <p class="section-sub">
-            Seven production platforms, each written up as a full case study — the problem, the
+            Four production platforms and one nearing release, each written up as a full case study — the problem, the
             architecture, the trade-offs and what I'd do differently.
           </p>
         </div>
@@ -601,23 +598,22 @@
               <div class="project-card__top">
                 <span class="project-card__index">01</span>
                 <span class="pill">Multi-Tenant SaaS</span>
-                <span class="pill pill--wip"><span class="status-dot status-dot--wip" aria-hidden="true"></span>In
-                  development</span>
+                <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live</span>
               </div>
               <h3><a href="/projects/auditiq">AuditIQ</a></h3>
               <p class="project-card__domain">Food safety compliance · New Zealand hospitality</p>
               <p class="project-card__desc">
                 A compliance platform that replaces paper-based food safety records with a connected
-                system of audits, corrective actions, temperature logs and scheduled reporting. Built on
-                database-per-tenant isolation so one organisation's data physically cannot reach another's.
+                system of audits, corrective actions, temperature logs and reporting. Every organisation gets its
+                own database, and releases go out with no downtime.
               </p>
               <ul class="project-card__stack">
                 <li>NestJS</li>
-                <li>Next.js 14</li>
+                <li>Next.js 16</li>
                 <li>MongoDB</li>
                 <li>Redis + Bull</li>
-                <li>Stripe</li>
-                <li>Document Service</li>
+                <li>AWS</li>
+                <li>Terraform</li>
                 <li>Docker</li>
               </ul>
               <div class="project-card__links">
@@ -633,10 +629,10 @@
             </div>
             <div class="project-card__visual">
               <div class="mini-metrics">
-                <div class="mini-metric"><b>24</b><span>Domain modules</span></div>
-                <div class="mini-metric"><b>177</b><span>REST endpoints</span></div>
-                <div class="mini-metric"><b>45</b><span>Admin screens</span></div>
-                <div class="mini-metric"><b>4</b><span>User roles</span></div>
+                <div class="mini-metric"><b>35</b><span>Backend modules</span></div>
+                <div class="mini-metric"><b>490</b><span>REST endpoints</span></div>
+                <div class="mini-metric"><b>93</b><span>Web pages</span></div>
+                <div class="mini-metric"><b>7</b><span>User roles</span></div>
               </div>
             </div>
           </article>
@@ -795,75 +791,32 @@
             </div>
           </article>
 
-          <!-- 5 · Document Service -->
+          <!-- 5 · Relay -->
           <article class="project-card reveal">
             <div>
               <div class="project-card__top">
                 <span class="project-card__index">05</span>
-                <span class="pill">Internal Platform</span>
+                <span class="pill">Multi-Tenant SaaS</span>
+                <span class="pill pill--wip"><span class="status-dot status-dot--wip" aria-hidden="true"></span>In development</span>
               </div>
-              <h3><a href="/projects/document-service">Document Service</a></h3>
-              <p class="project-card__domain">Shared file storage microservice</p>
+              <h3><a href="/projects/message-relay">Relay</a></h3>
+              <p class="project-card__domain">Email &amp; WhatsApp relay · Accounting teams</p>
               <p class="project-card__desc">
-                I got tired of every project reimplementing file uploads, so I built one service to end it.
-                A stateless storage API with interchangeable Local and Amazon S3 providers behind a single
-                interface — swap the backend without touching business logic. It became the company standard.
-              </p>
-              <ul class="project-card__stack">
-                <li>Node.js</li>
-                <li>Express</li>
-                <li>Sharp</li>
-                <li>Multer</li>
-                <li>Zod</li>
-                <li>Amazon S3</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="/projects/document-service">
-                  Read case study
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__visual">
-              <div class="mini-metrics">
-                <div class="mini-metric"><b>15+</b><span>Production apps adopted it</span></div>
-                <div class="mini-metric"><b>2</b><span>Storage providers</span></div>
-                <div class="mini-metric"><b>0</b><span>Databases required</span></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6 · Blog Automation -->
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card__top">
-                <span class="project-card__index">06</span>
-                <span class="pill">AI Workflows</span>
-              </div>
-              <h3><a href="/projects/blog-automation">Gamified Blog Automation</a></h3>
-              <p class="project-card__domain">AI SEO content pipeline for agencies and bloggers</p>
-              <p class="project-card__desc">
-                An end-to-end content pipeline: AI generates topic ideas, researches the business, writes
-                the article, generates the featured image and publishes straight to WordPress with Yoast
-                SEO applied. Long-running jobs stream progress to the UI over Server-Sent Events.
+                Captures client email and WhatsApp messages for accounting teams and delivers them to each
+                company's desktop app, even after days offline. PostgreSQL keeps companies apart, and message
+                content is encrypted with a separate key for each one.
               </p>
               <ul class="project-card__stack">
                 <li>NestJS</li>
-                <li>React</li>
-                <li>n8n</li>
-                <li>OpenAI</li>
-                <li>DALL·E 3</li>
-                <li>Stripe</li>
-                <li>SSE</li>
-                <li>WordPress API</li>
-                <li>Document Service</li>
+                <li>PostgreSQL</li>
+                <li>Prisma</li>
+                <li>Redis + BullMQ</li>
+                <li>Socket.IO</li>
+                <li>Next.js</li>
+                <li>Docker</li>
               </ul>
               <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="/projects/blog-automation">
+                <a class="btn btn--ghost btn--sm" href="/projects/message-relay">
                   Read case study
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round" aria-hidden="true">
@@ -875,49 +828,9 @@
             </div>
             <div class="project-card__visual">
               <div class="mini-metrics">
-                <div class="mini-metric"><b>3</b><span>Orchestrated n8n workflows</span></div>
-                <div class="mini-metric"><b>25</b><span>SEO topics per request</span></div>
-                <div class="mini-metric"><b>5–10 min</b><span>Async generation, streamed live</span></div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7 · Matrimonial -->
-          <article class="project-card reveal">
-            <div>
-              <div class="project-card__top">
-                <span class="project-card__index">07</span>
-                <span class="pill">MVP</span>
-              </div>
-              <h3><a href="/projects/matrimonial-platform">Regional Matrimonial Platform</a></h3>
-              <p class="project-card__domain">Verified matchmaking · Northeast India</p>
-              <p class="project-card__desc">
-                A matchmaking MVP built around human oversight rather than open chat: multi-step profiles,
-                manual KYC verification, a recommendation engine surfacing the top five matches, and
-                admin-mediated introductions over WhatsApp once both sides consent.
-              </p>
-              <ul class="project-card__stack">
-                <li>React</li>
-                <li>NestJS</li>
-                <li>MongoDB</li>
-                <li>Document Service</li>
-              </ul>
-              <div class="project-card__links">
-                <a class="btn btn--ghost btn--sm" href="/projects/matrimonial-platform">
-                  Read case study
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-card__visual">
-              <div class="mini-metrics">
-                <div class="mini-metric"><b>200+</b><span>Registered users</span></div>
-                <div class="mini-metric"><b>150+</b><span>KYC-verified profiles</span></div>
-                <div class="mini-metric"><b>~80</b><span>Daily active users</span></div>
+                <div class="mini-metric"><b>60,000</b><span>Load-test deliveries</span></div>
+                <div class="mini-metric"><b>0</b><span>Lost or duplicated</span></div>
+                <div class="mini-metric"><b>300+</b><span>Automated tests</span></div>
               </div>
             </div>
           </article>

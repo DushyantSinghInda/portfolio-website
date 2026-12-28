@@ -17,7 +17,7 @@
     formEndpoint: 'https://formspree.io/f/mvzejvpb',
 
     /** Email, stored split so it never appears as a scrapable string. */
-    mailUser: ['dushyant', 'official', '2989'],
+    mailUser: ['singh', 'dushyant', '2989'],
     mailHost: ['gmail', 'com'],
 
     /** Pixels scrolled before the floating back-to-top control appears. */

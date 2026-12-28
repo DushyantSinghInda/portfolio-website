@@ -22,15 +22,15 @@ What's in this repo is exactly what gets deployed.
 ├── site.webmanifest
 ├── wrangler.jsonc              Cloudflare Workers static-assets config
 ├── .assetsignore               Repo files that must not be served publicly
+├── _redirects                  Old case-study URLs that were removed
 ├── _headers                    Security headers + caching
 ├── tools/serve.py              Local preview server (mirrors production routing)
 ├── projects/                   One case study per project
 │   ├── auditiq.html
 │   ├── ai-chat-agent.html
+│   ├── restaurant-ordering.html
 │   ├── ar-plugin.html
-│   ├── document-service.html
-│   ├── blog-automation.html
-│   └── matrimonial-platform.html
+│   └── message-relay.html
 └── assets/
     ├── css/style.css           All styling. Design tokens live in :root at the top.
     ├── js/main.js              All behaviour. CONFIG block at the top.
@@ -98,7 +98,7 @@ whole frame taken out of the DOM by `initShots()`. A gallery left with nothing i
 itself, so a case study with no screenshots yet simply has no gallery rather than a row of empty
 boxes. Add the file, refresh, it appears.
 
-The markup for all 26 frames is already in the pages — it is only ever hidden at runtime, never
+The markup for all 20 frames is already in the pages — it is only ever hidden at runtime, never
 deleted from the source. Nothing needs re-adding when the files arrive.
 
 | Project | Expected files |
@@ -107,9 +107,7 @@ deleted from the source. Nothing needs re-adding when the files arrive.
 | `screenshots/ai-chat-agent/` | `01-chat-widget.png`, `02-admin-dashboard.png`, `03-unanswered-questions.png`, `04-live-chat-handoff.png` |
 | `screenshots/restaurant-ordering/` | `01-qr-ordering.png`, `02-menu-customisation.png`, `03-cart-checkout.png`, `04-order-tracking.png` |
 | `screenshots/ar-plugin/` | `01-ar-viewer.png`, `02-client-dashboard.png`, `03-product-management.png`, `04-analytics.png` |
-| `screenshots/document-service/` | `01-api-reference.png`, `02-upload-response.png` |
-| `screenshots/blog-automation/` | `01-blog-generation.png`, `02-live-progress-sse.png`, `03-admin-panel.png`, `04-gamification.png` |
-| `screenshots/matrimonial-platform/` | `01-profile-form.png`, `02-kyc-verification.png`, `03-recommendations.png`, `04-admin-dashboard.png` |
+| `screenshots/message-relay/` | `01-company-dashboard.png`, `02-messages.png`, `03-desktop-devices.png`, `04-platform-health.png` |
 
 Frames are **16:10**, so screenshots near that ratio crop best (1600×1000 is ideal).
 **Blur or redact all client data, names, logos and PII before saving.** These go on a public site.
@@ -241,7 +239,7 @@ scratch directory out of the published site. Without the last one, Wrangler uplo
 - [ ] Send a test message through the contact form
 - [ ] Confirm GA4 registers a pageview (Realtime report)
 - [ ] Paste the URL into LinkedIn Post Inspector / WhatsApp to check the OG preview renders
-- [ ] Submit `sitemap.xml` to Google Search Console, then Request Indexing on all 7 URLs
+- [ ] Submit `sitemap.xml` to Google Search Console, then Request Indexing on all 5 URLs
 
 ---
 

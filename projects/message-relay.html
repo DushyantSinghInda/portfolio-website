@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay — Email &amp; WhatsApp Relay for Accounting Teams · Dushyant Singh Inda</title>
+  <meta name="description"
+    content="Case study: a multi-tenant service that captures email and WhatsApp messages for accounting teams and delivers them reliably to a desktop app. NestJS, PostgreSQL row-level security, Redis and Socket.IO.">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/message-relay">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dushyantsingh.thefinlytic.com/projects/message-relay">
+  <meta property="og:title" content="Relay — Email &amp; WhatsApp Relay for Accounting Teams">
+  <meta property="og:description"
+    content="Reliable delivery to computers that are often offline, with tenant isolation enforced by PostgreSQL and per-company encryption.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dushyant Singh Inda — Backend &amp; AI Engineer">
+  <meta property="og:site_name" content="Dushyant Singh Inda">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dushyantsingh.thefinlytic.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dushyantsingh.thefinlytic.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Relay"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Relay — Email & WhatsApp Relay for Accounting Teams",
+      "name": "Relay",
+      "description": "Case study: a multi-tenant service that captures email and WhatsApp messages for accounting teams and delivers them reliably to a desktop app. NestJS, PostgreSQL row-level security, Redis and Socket.IO.",
+      "url": "https://dushyantsingh.thefinlytic.com/projects/message-relay",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://dushyantsingh.thefinlytic.com/projects/message-relay"
+      },
+      "image": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg",
+      "datePublished": "2026-12-28T00:00:00+05:30",
+      "dateModified": "2026-12-28T00:00:00+05:30",
+      "inLanguage": "en",
+      "keywords": [
+        "NestJS",
+        "PostgreSQL",
+        "Row-Level Security",
+        "Redis",
+        "BullMQ",
+        "Socket.IO",
+        "Multi-tenancy",
+        "WhatsApp Business Platform",
+        "Envelope encryption"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Dushyant Singh Inda",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Dushyant Singh Inda",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://dushyantsingh.thefinlytic.com/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="Dushyant Singh Inda — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh Inda</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="/#about">About</a>
+        <a class="nav__link" href="/#skills">Skills</a>
+        <a class="nav__link" href="/#experience">Experience</a>
+        <a class="nav__link" href="/#projects">Projects</a>
+        <a class="nav__link" href="/#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="/#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">Multi-Tenant SaaS</span>
+          <span class="pill">Accounting</span>
+          <span class="pill pill--wip"><span class="status-dot status-dot--wip" aria-hidden="true"></span>In active development</span>
+        </div>
+
+        <h1>Relay</h1>
+        <p class="lede case-hero__lede">
+          Accounting teams receive client documents by email and WhatsApp, but do the work in a desktop
+          app. Relay captures those messages as they arrive and delivers each one to the right company's
+          computer, even if that computer has been switched off for days.
+        </p>
+
+        <div class="case-hero__cta">
+          <a class="btn btn--primary" href="/#contact">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>60,000</b><span>Deliveries in the load test</span></div>
+          <div class="metric"><b>0</b><span>Lost or duplicated</span></div>
+          <div class="metric"><b>4</b><span>Processes that scale separately</span></div>
+          <div class="metric"><b>300+</b><span>Automated tests</span></div>
+        </div>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>company dashboard</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/message-relay/01-company-dashboard.png" alt="Relay company dashboard" loading="lazy" hidden>
+            </div>
+            <figcaption>Company dashboard with connected inboxes and numbers</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>messages</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/message-relay/02-messages.png" alt="Unified message list" loading="lazy" hidden>
+            </div>
+            <figcaption>Email and WhatsApp messages in one list</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>desktop apps</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/message-relay/03-desktop-devices.png" alt="Registered desktop apps" loading="lazy" hidden>
+            </div>
+            <figcaption>Registered desktop apps and their delivery status</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>platform health</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/message-relay/04-platform-health.png" alt="Platform health page" loading="lazy" hidden>
+            </div>
+            <figcaption>Platform console: worker, queue and connection health</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>
+            Clients send bills, statements and spreadsheets wherever it suits them, usually Gmail, Yahoo or
+            WhatsApp. Someone at the accounting firm then downloads each file and moves it to the machine
+            where the books are kept. Files get missed, and nobody can say for certain which ones.
+          </p>
+          <p>
+            Automating this has two hard parts. The destination is an ordinary Windows PC behind an office
+            router, so it may be offline at any moment and can't be called from outside. And the content is
+            financial, so one company seeing another's messages is not a bug you get to apologise for.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>
+            I designed and built Relay on my own at Krishna Padam IT Solutions: the NestJS services, the
+            database, the Next.js web app and the platform console. The accounting desktop app at the
+            receiving end belongs to a separate team. For them I wrote the delivery protocol, an integration
+            guide and a small working agent they could copy from.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Architecture</h2>
+          <div class="diagram">
+            <pre>Gmail / Yahoo                      WhatsApp Business
+      │ IMAP IDLE                         │ signed webhook
+      ▼                                   ▼
+┌───────────────┐                  ┌───────────────┐
+│ ingest-worker │                  │      api      │◄── Next.js web app
+└───────┬───────┘                  └───────┬───────┘
+        └────────────────┬─────────────────┘
+                         ▼
+                  BullMQ on Redis
+                         ▼
+                 ┌───────────────┐
+                 │  job-worker   │  parse, scan files, encrypt
+                 └───────┬───────┘
+            ┌────────────┴────────────┐
+            ▼                         ▼
+       PostgreSQL              Object storage
+  messages + deliveries       encrypted files
+            │
+            ▼
+     ┌─────────────┐   Socket.IO   ┌──────────────┐
+     │   gateway   │──────────────►│ desktop app  │
+     │   (1 … N)   │◄──────────────│ saves, then  │
+     └─────────────┘  acknowledge  │ acknowledges │
+                                   └──────────────┘</pre>
+          </div>
+          <p>
+            It is one NestJS codebase with four entry points. Holding thousands of quiet mailbox connections
+            and parsing a 25 MB attachment are very different workloads, so each process can be scaled or
+            restarted without touching the others.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Delivering to a computer that's switched off</h2>
+          <p>
+            PostgreSQL holds the truth and Redis only carries signals. When a message is stored, a pending
+            delivery row for each registered device is written in the <strong>same transaction</strong>. If
+            Redis restarts or a gateway dies, those rows are still there, still pending.
+          </p>
+          <ol>
+            <li>The desktop app opens an outbound WebSocket, so the office network needs no changes.</li>
+            <li>The gateway sends pending messages in order, in small batches.</li>
+            <li>The app downloads the files, checks their hashes and saves everything to disk.</li>
+            <li>Only then does it acknowledge the batch, and the gateway sends the next one.</li>
+          </ol>
+          <p>
+            If the connection drops before the acknowledgement, the batch is sent again. That makes delivery
+            at-least-once, so the app ignores any message ID it already has. I preferred that to promising
+            exactly-once and being wrong about it.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Keeping companies apart</h2>
+          <p>
+            Forgetting a <span class="mono">WHERE tenant_id</span> is an easy mistake to make, so the
+            application code isn't the only thing standing in the way. PostgreSQL
+            <strong>row-level security</strong> is on for company data, and the app connects with a role that
+            can't bypass it. A query with no company set returns nothing.
+          </p>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Decision</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A separate encryption key per company</td>
+                  <td>Messages and files are stored encrypted. Destroying a deleted company's key makes its data unreadable straight away</td>
+                </tr>
+                <tr>
+                  <td>Platform staff can't read messages</td>
+                  <td>The console shows counts and health, never subjects, senders or files</td>
+                </tr>
+                <tr>
+                  <td>Two-factor login for everyone</td>
+                  <td>One stolen password shouldn't open a company's financial documents</td>
+                </tr>
+                <tr>
+                  <td>Rotating refresh tokens</td>
+                  <td>If an old token is used again, the session or device is revoked</td>
+                </tr>
+                <tr>
+                  <td>Files are virus-scanned</td>
+                  <td>They arrive from strangers and end up on an accountant's PC</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Capturing messages once</h2>
+          <h3>Email</h3>
+          <p>
+            Each mailbox is watched by exactly one worker, which holds a short lease in Redis and keeps
+            renewing it. If that worker stops, the lease runs out and another takes over from the last message
+            seen. Mailbox IDs plus a unique constraint in the database stop anything being stored twice.
+          </p>
+          <h3>WhatsApp</h3>
+          <p>
+            Companies connect their number through Meta's official sign-up, which ends in an
+            <strong>OAuth</strong> code exchange. Webhook signatures are checked against the raw body first,
+            then the work goes to a queue so Meta gets its answer quickly. I also wrote a local simulator of
+            Meta's API, so the whole flow runs in automated tests.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What the load test taught me</h2>
+          <p>
+            I simulated 100 companies with 1,000 connected devices and sent 50 messages a second for two
+            minutes. The first run failed, which made it the most useful one.
+          </p>
+          <ul>
+            <li><strong>The gateway ran out of database connections.</strong> A thousand devices woke up and each opened
+              a transaction. Database work now goes through a bounded queue, and one query fetches the batches for a
+              whole company.</li>
+            <li><strong>Some messages arrived twice.</strong> A device had acknowledged them, but recording that
+              acknowledgement failed. That write is now retried.</li>
+            <li><strong>Storing a message took too many round trips.</strong> I cut them from about 22 to 12.</li>
+          </ul>
+          <p>
+            After those fixes the same test finished with nothing lost and nothing duplicated. With two gateways,
+            95% of messages were stored, delivered and acknowledged within 2 seconds.
+          </p>
+          <div class="callout callout--warn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 9v4m0 4h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <p>These figures come from my development machine, with the test and the system sharing one CPU. They show the
+              design holds up. They are not production numbers.</p>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Stack</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <td>Backend</td>
+                  <td>NestJS, TypeScript, Prisma, PostgreSQL, Redis, BullMQ, Socket.IO</td>
+                </tr>
+                <tr>
+                  <td>Web</td>
+                  <td>Next.js, Tailwind CSS, shadcn/ui</td>
+                </tr>
+                <tr>
+                  <td>Testing</td>
+                  <td>Vitest, with end-to-end tests against real PostgreSQL and Redis containers</td>
+                </tr>
+                <tr>
+                  <td>Operations</td>
+                  <td>Docker, GitHub Actions, OpenTelemetry, Prometheus, Grafana</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What's next</h2>
+          <ul>
+            <li>Finish the production pipeline and release</li>
+            <li>Repeat the load test on production-size hardware, with the load coming from a separate machine</li>
+            <li>Look at encrypting messages all the way to the device, so the server never needs to open them</li>
+          </ul>
+        </div>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="/projects/ar-plugin"><small>Previous project</small><span>← AR Visualization Plugin</span></a>
+          <a href="/projects/auditiq" style="text-align:right"><small>Start over</small><span>AuditIQ →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh Inda</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>
