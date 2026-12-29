@@ -30,7 +30,8 @@ What's in this repo is exactly what gets deployed.
 │   ├── ai-chat-agent.html
 │   ├── restaurant-ordering.html
 │   ├── ar-plugin.html
-│   └── message-relay.html
+│   ├── message-relay.html
+│   └── lead-management.html
 └── assets/
     ├── css/style.css           All styling. Design tokens live in :root at the top.
     ├── js/main.js              All behaviour. CONFIG block at the top.
@@ -98,7 +99,7 @@ whole frame taken out of the DOM by `initShots()`. A gallery left with nothing i
 itself, so a case study with no screenshots yet simply has no gallery rather than a row of empty
 boxes. Add the file, refresh, it appears.
 
-The markup for all 20 frames is already in the pages — it is only ever hidden at runtime, never
+The markup for all 24 frames is already in the pages — it is only ever hidden at runtime, never
 deleted from the source. Nothing needs re-adding when the files arrive.
 
 | Project | Expected files |
@@ -108,6 +109,7 @@ deleted from the source. Nothing needs re-adding when the files arrive.
 | `screenshots/restaurant-ordering/` | `01-qr-ordering.png`, `02-menu-customisation.png`, `03-cart-checkout.png`, `04-order-tracking.png` |
 | `screenshots/ar-plugin/` | `01-ar-viewer.webp`, `02-client-dashboard.webp`, `03-product-management.webp`, `04-analytics.webp` |
 | `screenshots/message-relay/` | `01-company-dashboard.png`, `02-messages.png`, `03-desktop-devices.png`, `04-platform-health.png` |
+| `screenshots/lead-management/` | `01-dashboard.png`, `02-lead-list.png`, `03-lead-detail.png`, `04-reports.png` |
 
 Frames are **16:10**, so screenshots near that ratio crop best (1600×1000 is ideal).
 **Blur or redact all client data, names, logos and PII before saving.** These go on a public site.

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Management System — Enquiry Capture &amp; Follow-up · Dushyant Singh Inda</title>
+  <meta name="description"
+    content="Case study: a lead management system that captures every website enquiry and tracks it to a result. Transactional outbox, idempotent processing and safe follow-ups with NestJS, PostgreSQL, Redis and React.">
+  <meta name="theme-color" content="#0B1220">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://dushyantsingh.thefinlytic.com/projects/lead-management">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dushyantsingh.thefinlytic.com/projects/lead-management">
+  <meta property="og:title" content="Lead Management System — Enquiry Capture &amp; Follow-up">
+  <meta property="og:description"
+    content="Capturing website enquiries without losing or repeating any, then making sure someone follows up.">
+  <meta property="og:image" content="https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dushyant Singh Inda — Backend &amp; AI Engineer">
+  <meta property="og:site_name" content="Dushyant Singh Inda">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../assets/img/brand/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/brand/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261229b">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-HTRTV22B9G');
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://dushyantsingh.thefinlytic.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://dushyantsingh.thefinlytic.com/#projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Lead Management System"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Lead Management System — Enquiry Capture & Follow-up",
+      "name": "Lead Management System",
+      "description": "Case study: a lead management system that captures every website enquiry and tracks it to a result. Transactional outbox, idempotent processing and safe follow-ups with NestJS, PostgreSQL, Redis and React.",
+      "url": "https://dushyantsingh.thefinlytic.com/projects/lead-management",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://dushyantsingh.thefinlytic.com/projects/lead-management"
+      },
+      "image": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg",
+      "datePublished": "2026-12-30T00:00:00+05:30",
+      "dateModified": "2026-12-30T00:00:00+05:30",
+      "inLanguage": "en",
+      "keywords": [
+        "NestJS",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "BullMQ",
+        "React",
+        "Transactional outbox",
+        "Idempotency",
+        "Lead management"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Dushyant Singh Inda",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Dushyant Singh Inda",
+        "url": "https://dushyantsingh.thefinlytic.com/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://dushyantsingh.thefinlytic.com/#website"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="/" aria-label="Dushyant Singh Inda — home">
+        <picture>
+          <source srcset="../assets/img/brand/logo.webp" type="image/webp">
+          <img class="brand__mark" src="../assets/img/brand/logo.png" alt="" width="32" height="32">
+        </picture>
+        <span class="brand__text">Dushyant Singh Inda</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a class="nav__link" href="/#about">About</a>
+        <a class="nav__link" href="/#journey">Journey</a>
+        <a class="nav__link" href="/#skills">Skills</a>
+        <a class="nav__link" href="/#experience">Experience</a>
+        <a class="nav__link" href="/#projects">Projects</a>
+        <a class="nav__link" href="/#contact">Contact</a>
+      </nav>
+      <div class="header__actions">
+        <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+          rel="noopener">Resume</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"
+          aria-label="Toggle navigation">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="case-hero">
+      <div class="container container--narrow">
+        <a class="back-link" href="/#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+          All projects
+        </a>
+
+        <div class="case-hero__meta">
+          <span class="pill">Full Stack</span>
+          <span class="pill">Sales Operations</span>
+          <span class="pill pill--live"><span class="status-dot" aria-hidden="true"></span>Live in production</span>
+        </div>
+
+        <h1>Lead Management System</h1>
+        <p class="lede case-hero__lede">
+          Website enquiries are easy to miss when they only arrive by email. This system saves each one
+          the moment it's sent, gives it an owner, and keeps reminding the team until it reaches a result.
+        </p>
+
+        <div class="case-hero__cta">
+          <a class="btn btn--primary" href="/#contact">Ask me about it</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body">
+      <div class="container container--narrow">
+
+        <div class="metrics reveal">
+          <div class="metric"><b>114</b><span>REST endpoints</span></div>
+          <div class="metric"><b>33</b><span>Database tables</span></div>
+          <div class="metric"><b>900+</b><span>Automated tests</span></div>
+          <div class="metric"><b>4</b><span>Ways to connect a website</span></div>
+        </div>
+
+        <dl class="case-brief reveal">
+          <div>
+            <dt>Problem</dt>
+            <dd>Enquiries sat in an inbox, and nobody could see who was following up or how quickly.</dd>
+          </div>
+          <div>
+            <dt>What I built</dt>
+            <dd>The whole system on my own: capture API, background worker, dashboard, website connectors and deployment.</dd>
+          </div>
+          <div>
+            <dt>Hardest part</dt>
+            <dd>Never losing an enquiry, and never creating the same lead twice, even when something crashes halfway.</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Live, with light traffic so far.</dd>
+          </div>
+        </dl>
+
+        <div class="gallery reveal" style="margin-bottom:3rem">
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>dashboard</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/lead-management/01-dashboard.png" alt="Lead dashboard home screen" loading="lazy" hidden>
+            </div>
+            <figcaption>Home screen with new leads and follow-ups due today</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>leads</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/lead-management/02-lead-list.png" alt="Lead list with filters" loading="lazy" hidden>
+            </div>
+            <figcaption>Lead list with search, filters and saved views</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>lead</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/lead-management/03-lead-detail.png" alt="Lead detail page with activity timeline" loading="lazy" hidden>
+            </div>
+            <figcaption>One lead, with every call, note and status change</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>reports</span></div>
+            <div class="shot__frame">
+              <img src="../assets/img/screenshots/lead-management/04-reports.png" alt="Lead reports" loading="lazy" hidden>
+            </div>
+            <figcaption>Reports by source, status and team member</figcaption>
+          </figure>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>The problem</h2>
+          <p>
+            Website enquiries arrived by email or sat in the website's database, where they were easy to miss.
+            Nobody could see who was following up on which one, there was no history of calls or notes, and
+            management couldn't tell which pages and campaigns brought in customers.
+          </p>
+          <p>
+            Storing a form is easy. The two things that mattered were harder: an enquiry must never disappear,
+            and once it's saved, somebody has to actually follow it up.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>My role</h2>
+          <p>
+            I designed and built it on my own: the NestJS API and worker, the PostgreSQL schema, the React
+            dashboard, the connectors for client websites, and the infrastructure and release pipeline.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Architecture</h2>
+          <div class="diagram">
+            <pre>Website form
+ │  signed, or CAPTCHA-checked
+ ▼
+API
+ │  check · validate
+ │  one transaction:
+ │  submission + outbox row
+ │  then reply 202 Accepted
+ ▼
+PostgreSQL
+ │  outbox relay, every 2 s
+ ▼
+BullMQ on Redis
+ │
+ ▼
+Worker
+ │  find or create the lead
+ │  assign an owner
+ │  email + in-app alerts
+ ▼
+React dashboard</pre>
+          </div>
+          <p>
+            It's a modular monolith: one API and one worker sharing a codebase. The traffic doesn't justify a
+            set of microservices, and splitting it would only have added more ways to fail.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Never losing an enquiry</h2>
+          <p>
+            Saving to a database and adding a job to a queue are two separate steps. If the server dies
+            between them, the lead is saved but nobody is told. So the enquiry and a note of the work still to
+            do are written in <strong>one database transaction</strong>, and only then does the website get its
+            reply. A relay moves those notes into the queue afterwards.
+          </p>
+          <ul>
+            <li>If Redis or the email provider is down, enquiries keep arriving and the work catches up later.</li>
+            <li>Jobs that keep failing go to a dead-letter list, where an administrator can retry them.</li>
+            <li>A daily check compares accepted enquiries with leads and raises an alert if any are missing.</li>
+            <li>Suspected spam is kept for review instead of being dropped silently.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Never creating it twice</h2>
+          <p>
+            Retrying is what stops leads being lost, and it's also what creates duplicates. Each submission
+            carries a key, backed by a unique constraint, so sending it again returns the original answer.
+            Worker jobs lock the submission first and can safely run more than once.
+          </p>
+          <p>
+            People also fill in the form twice. A repeat enquiry with the same email or phone is attached to the
+            open lead. If the earlier lead is already closed, a new one is created and marked as a possible
+            duplicate, so a person decides.
+          </p>
+          <p>
+            The tests cover the awkward cases: a worker that dies halfway, the same job delivered twice at once,
+            and two enquiries from one person arriving together.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Making follow-ups hard to forget</h2>
+          <p>
+            Every open lead can have one next follow-up. Logging a call completes the current one and
+            schedules the next in the same transaction, with the lead's row locked. Two people saving at the
+            same moment still leave exactly one follow-up behind.
+          </p>
+          <ul>
+            <li>The owner gets a reminder before a call is due, and another if it's missed.</li>
+            <li>Status changes follow fixed rules in the API. Marking a lead as lost needs a reason.</li>
+            <li>Teams can rename their statuses without breaking those rules or the reports.</li>
+          </ul>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Connecting any website</h2>
+          <p>
+            Client websites are built in different ways, so there are four ways in: a Node.js file, a PHP
+            class, a WordPress plugin and a small browser script. The Node.js, PHP and WordPress versions save
+            the enquiry on the website's own server before sending it, so it survives even if my API is down.
+          </p>
+          <p>
+            New form fields don't need a database change. Anything unknown is stored as a custom field and can
+            be mapped, filtered and reported on later.
+          </p>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Security</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Decision</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Signed requests from websites</td>
+                  <td>A copied request can't be changed, and it expires after five minutes</td>
+                </tr>
+                <tr>
+                  <td>Three roles, checked in the API</td>
+                  <td>Sales staff see only their own leads, including in reports</td>
+                </tr>
+                <tr>
+                  <td>Rotating refresh tokens, optional two-factor login</td>
+                  <td>Reusing an old token ends the whole session family</td>
+                </tr>
+                <tr>
+                  <td>Audit log the application can't edit</td>
+                  <td>Its database role has no permission to update or delete those rows</td>
+                </tr>
+                <tr>
+                  <td>Safe spreadsheet exports</td>
+                  <td>A form entry can't turn into a formula when someone opens the file</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>Stack</h2>
+          <div class="table-wrap">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <td>Backend</td>
+                  <td>NestJS, TypeScript, Prisma, PostgreSQL, Redis, BullMQ</td>
+                </tr>
+                <tr>
+                  <td>Dashboard</td>
+                  <td>React, Vite, TanStack Query, Tailwind CSS, shadcn/ui</td>
+                </tr>
+                <tr>
+                  <td>Testing</td>
+                  <td>Vitest, with integration tests against real PostgreSQL and Redis containers</td>
+                </tr>
+                <tr>
+                  <td>Operations</td>
+                  <td>Docker, AWS, Terraform, GitHub Actions, blue/green releases with automatic rollback</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block reveal">
+          <h2>What's next</h2>
+          <ul>
+            <li>Finish bringing in leads from Facebook and Instagram ads through the same pipeline</li>
+            <li>Use the time-to-first-contact report to see whether teams respond faster over time</li>
+            <li>Add WhatsApp as another notification channel</li>
+          </ul>
+        </div>
+
+        <aside class="case-cta reveal" aria-label="Contact">
+          <div>
+            <h2>Want to know more about this project?</h2>
+            <p>I'm happy to walk through the design, the trade-offs and what I'd change.</p>
+          </div>
+          <div class="case-cta__links">
+            <a class="btn btn--primary btn--sm" href="/#contact">Get in touch</a>
+            <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+              rel="noopener">View resume</a>
+          </div>
+        </aside>
+
+        <nav class="case-nav reveal" aria-label="Project navigation">
+          <a href="/projects/message-relay"><small>Previous project</small><span>← Relay</span></a>
+          <a href="/projects/auditiq" style="text-align:right"><small>Start over</small><span>AuditIQ →</span></a>
+        </nav>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p style="margin:0">© <span data-year>2026</span> Dushyant Singh Inda</p>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/#projects">Projects</a>
+        <a href="/#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/dushyant-singh-full-stack-dev/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/DushyantSinghInda" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Floating back-to-top control. Revealed by JS once the page is scrolled. -->
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="../assets/js/main.js" defer></script>
+</body>
+
+</html>
