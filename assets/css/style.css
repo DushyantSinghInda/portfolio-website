@@ -17,7 +17,7 @@
 
   --text:          #F8FAFC;
   --muted:         #94A3B8;
-  --muted-dim:     #64748B;
+  --muted-dim:     #7F8EA6;
 
   --accent:        #3B82F6;
   --accent-2:      #06B6D4;
@@ -1517,4 +1517,47 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 @media print {
   body::before, body::after, .header, .footer, .nav-toggle, .to-top { display: none !important; }
   body { background: #fff; color: #000; }
+}
+
+/* --------------------------------------------------------------------------
+   Case-study summary and closing call to action, plus the homepage
+   open-source strip. All three reuse the card surface.
+   -------------------------------------------------------------------------- */
+.case-brief {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0 0 3rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.case-brief > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.25rem; }
+.case-brief dt { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); padding-top: 0.3rem; }
+.case-brief dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.case-cta,
+.oss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.case-cta { margin: 0 0 2.5rem; }
+.oss { margin-top: 1.5rem; }
+.case-cta h2,
+.oss h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.case-cta p,
+.oss p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.case-cta > div:first-child,
+.oss > div:first-child { flex: 1 1 320px; min-width: 0; }
+.case-cta__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (max-width: 600px) {
+  .case-brief > div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
 }

@@ -34,7 +34,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261229b">
   <script>document.documentElement.classList.add('js')</script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-HTRTV22B9G"></script>
@@ -82,7 +82,7 @@
       },
       "image": "https://dushyantsingh.thefinlytic.com/assets/img/brand/og-image.jpg",
       "datePublished": "2026-08-02T00:00:00+05:30",
-      "dateModified": "2026-08-02T00:00:00+05:30",
+      "dateModified": "2026-12-29T00:00:00+05:30",
       "inLanguage": "en",
       "keywords": [
         "Retrieval-Augmented Generation",
@@ -128,6 +128,7 @@
       </a>
       <nav class="nav" id="nav" aria-label="Primary">
         <a class="nav__link" href="/#about">About</a>
+        <a class="nav__link" href="/#journey">Journey</a>
         <a class="nav__link" href="/#skills">Skills</a>
         <a class="nav__link" href="/#experience">Experience</a>
         <a class="nav__link" href="/#projects">Projects</a>
@@ -194,6 +195,25 @@
           <div class="metric"><b>Top 5</b><span>After dedup, sent to the LLM</span></div>
           <div class="metric"><b>700 / 100</b><span>Chunk size / overlap (words)</span></div>
         </div>
+
+        <dl class="case-brief reveal">
+          <div>
+            <dt>Problem</dt>
+            <dd>Support teams answer the same questions all day, and a generic chatbot guesses when it doesn't know.</dd>
+          </div>
+          <div>
+            <dt>What I built</dt>
+            <dd>The whole platform on my own: RAG pipeline, NestJS backend, admin panel and chat widget.</dd>
+          </div>
+          <div>
+            <dt>Hardest part</dt>
+            <dd>Finding the right five passages for a question while keeping the cost of each conversation low.</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Live on a production site, handling 20+ conversations a day.</dd>
+          </div>
+        </dl>
 
         <div class="gallery reveal" style="margin-bottom:3rem">
           <figure class="shot">
@@ -493,10 +513,6 @@ Clear Redis Session</pre>
               FAQs, 150+ vectors, 20+ conversations a day. The architecture is built to grow; the traffic hasn't needed
               it to yet.</p>
           </div>
-          <p>
-            Planned hardening: RBAC, admin WebSocket authentication, prompt injection protection, API key
-            rotation and audit logging.
-          </p>
         </div>
 
         <div class="case-block reveal">
@@ -508,6 +524,18 @@ Clear Redis Session</pre>
             <li>Full multi-tenant support so one deployment serves many client sites</li>
           </ul>
         </div>
+
+        <aside class="case-cta reveal" aria-label="Contact">
+          <div>
+            <h2>Want to know more about this project?</h2>
+            <p>I'm happy to walk through the design, the trade-offs and what I'd change.</p>
+          </div>
+          <div class="case-cta__links">
+            <a class="btn btn--primary btn--sm" href="/#contact">Get in touch</a>
+            <a class="btn btn--ghost btn--sm" href="../assets/resume/Dushyant-Singh-Resume.pdf" target="_blank"
+              rel="noopener">View resume</a>
+          </div>
+        </aside>
 
         <nav class="case-nav reveal" aria-label="Project navigation">
           <a href="/projects/auditiq"><small>Previous project</small><span>← AuditIQ</span></a>

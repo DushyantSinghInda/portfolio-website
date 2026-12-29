@@ -106,7 +106,7 @@ deleted from the source. Nothing needs re-adding when the files arrive.
 | `screenshots/auditiq/` | `01-platform-admin-dashboard.png`, `02-audit-template-builder.png`, `03-corrective-actions.png`, `04-temperature-monitoring.png` |
 | `screenshots/ai-chat-agent/` | `01-chat-widget.png`, `02-admin-dashboard.png`, `03-unanswered-questions.png`, `04-live-chat-handoff.png` |
 | `screenshots/restaurant-ordering/` | `01-qr-ordering.png`, `02-menu-customisation.png`, `03-cart-checkout.png`, `04-order-tracking.png` |
-| `screenshots/ar-plugin/` | `01-ar-viewer.png`, `02-client-dashboard.png`, `03-product-management.png`, `04-analytics.png` |
+| `screenshots/ar-plugin/` | `01-ar-viewer.webp`, `02-client-dashboard.webp`, `03-product-management.webp`, `04-analytics.webp` |
 | `screenshots/message-relay/` | `01-company-dashboard.png`, `02-messages.png`, `03-desktop-devices.png`, `04-platform-health.png` |
 
 Frames are **16:10**, so screenshots near that ratio crop best (1600×1000 is ideal).

@@ -40,7 +40,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261229">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261229b">
   <script>document.documentElement.classList.add('js')</script>
 
   <!-- Google Analytics 4 -->
@@ -207,7 +207,8 @@
 
             <p class="hero__tagline">
               I build the parts of software users never see but depend on every day — multi-tenant
-              architectures, real-time systems and retrieval pipelines that stay reliable under load.
+              architectures, real-time systems and retrieval pipelines, designed to keep working when something
+              fails.
             </p>
 
             <div class="hero__cta">
@@ -239,7 +240,7 @@
               delivered</span></div>
           <div class="stat"><span class="stat__num">15+</span><span class="stat__label">Internal apps on my document
               service</span></div>
-          <div class="stat"><span class="stat__num">35</span><span class="stat__label">Backend modules in my largest
+          <div class="stat"><span class="stat__num">3,700+</span><span class="stat__label">Automated tests in my largest
               platform</span></div>
         </div>
       </div>
@@ -560,7 +561,7 @@
               <li>Led end-to-end development of <strong>6+ production-grade applications</strong> across SaaS and AI
                 domains.</li>
               <li>Designed <strong>multi-tenant architectures with RBAC</strong>, enabling secure client isolation and
-                fine-grained access control — including database-per-tenant isolation for regulated clients.</li>
+                fine-grained access control — including a separate database per organisation for food safety compliance.</li>
               <li>Built real-time systems with <strong>WebSockets and Redis</strong> for live chat, agent handoff and
                 session management.</li>
               <li>Improved API and database performance by <strong>30–40%</strong> through query optimization, indexing
@@ -647,7 +648,7 @@
               <div class="mini-metrics">
                 <div class="mini-metric"><b>35</b><span>Backend modules</span></div>
                 <div class="mini-metric"><b>490</b><span>REST endpoints</span></div>
-                <div class="mini-metric"><b>93</b><span>Web pages</span></div>
+                <div class="mini-metric"><b>3,700+</b><span>Automated tests</span></div>
                 <div class="mini-metric"><b>7</b><span>User roles</span></div>
               </div>
             </div>
@@ -665,8 +666,8 @@
               <p class="project-card__domain">RAG customer support platform</p>
               <p class="project-card__desc">
                 An AI support agent that answers from a managed knowledge base, escalates to human agents
-                over WebSockets when it can't, and gets smarter every week — unanswered questions are
-                routed to admins and synced back into the vector store.
+                over WebSockets when it can't, and improves as admins answer the questions it missed. Those answers
+                are synced back into the vector store.
               </p>
               <ul class="project-card__stack">
                 <li>NestJS</li>
@@ -851,6 +852,16 @@
             </div>
           </article>
 
+        </div>
+
+        <div class="oss reveal">
+          <div>
+            <h3>Open source: qrlinkgen</h3>
+            <p>A React component I wrote and published on npm. It shows your local dev server as a QR code, so testing on
+              a real phone takes one scan. TypeScript types and ESM/UMD builds included.</p>
+          </div>
+          <a class="btn btn--ghost btn--sm" href="https://www.npmjs.com/package/qrlinkgen" target="_blank"
+            rel="noopener">View on npm</a>
         </div>
       </div>
     </section>
